@@ -188,7 +188,9 @@ function calcular(v){
   try {
     for (const p of b.c.piezas){
       let perfil = p.perfil;
-      if (perfil === "junquillo" && v.junquillo && b.s.junquillos_por_grosor_vidrio_mm){
+      // El junquillo solo se pone si la ventana lo lleva (p. ej. vidrio laminado).
+      if (perfil === "junquillo" && !v.junquillo) continue;
+      if (perfil === "junquillo" && v.junquillo !== "si" && b.s.junquillos_por_grosor_vidrio_mm){
         const [g, ref] = v.junquillo.split("|");
         const refs = b.s.junquillos_por_grosor_vidrio_mm[g];
         if (!refs || (ref && !refs.includes(ref))) throw new Error("El junquillo elegido ya no está en el catálogo.");
@@ -322,7 +324,7 @@ function repartoPedido(calcs){
 function vidriosPedido(calcs){
   const g = new Map();
   for (const r of calcs) if (!r.error && r.vidrio){
-    const gr = r.v.junquillo ? r.v.junquillo.split("|")[0] : "";
+    const gr = r.v.junquillo && r.v.junquillo !== "si" ? r.v.junquillo.split("|")[0] : "";
     const k = [Math.round(r.vidrio.ancho * 1e4), Math.round(r.vidrio.alto * 1e4), gr].join();
     if (!g.has(k)) g.set(k, {...r.vidrio, uds: 0, grosor: gr, ventanas: []});
     const x = g.get(k);
@@ -517,16 +519,16 @@ function formVentana(p){
   <div class="paso"><b>1. ¿Qué ventana es?</b>
    <label style="flex-direction:row;align-items:center;gap:8px">Serie<select name="sistema" style="min-height:44px;font-size:15px">${SISTEMAS.map((s, i) => `<option value="${i}" ${s === sist ? "selected" : ""}>${esc(s.sistema)}</option>`).join("")}</select></label>
    <input type="hidden" name="config" value="${esc(v.config)}"><div class="tipos" id="tipos">${tipos(sist, v.config)}</div>
+   <label id="lj">¿Lleva junquillo? <span class="sub" style="font-weight:400">Solo si va con vidrio laminado u otro que lo necesite</span><select name="junquillo"></select></label>
    <p class="aviso" id="av"></p></div>
   <div class="paso"><b>2. Medida de obra (mm)</b><div class="dos">
    <label>Ancho<input class="num" name="ancho" inputmode="decimal" enterkeyhint="next" value="${v.ancho ? fmt(v.ancho) : ""}" placeholder="0"></label>
    <label>Alto<input class="num" name="alto" inputmode="decimal" enterkeyhint="done" value="${v.alto ? fmt(v.alto) : ""}" placeholder="0"></label></div>
    <p class="sub" id="prev" aria-live="polite"></p></div>
   <div class="entre" style="align-items:center"><b>3. Cuántas</b><div class="contador"><button type="button" data-a="menos" aria-label="Una menos">−</button><input name="cantidad" inputmode="numeric" value="${v.cantidad}" aria-label="Cantidad"><button type="button" data-a="mas" aria-label="Una más">+</button></div></div>
-  <details class="mas"${v.apertura || v.junquillo || v.color || v.tvidrio || v.esquina || v.notas ? " open" : ""}><summary><span>Más datos <span class="sub">(opcional)</span></span></summary><div class="rejilla">
+  <details class="mas"${v.apertura || v.color || v.tvidrio || v.esquina || v.notas ? " open" : ""}><summary><span>Más datos <span class="sub">(opcional)</span></span></summary><div class="rejilla">
    <label>Nombre<input name="nombre" value="${esc(v.nombre)}"></label>
    <label id="la">Apertura<select name="apertura"></select></label>
-   <label id="lj">Grosor de vidrio / junquillo<select name="junquillo"></select></label>
    <label>Color (ej. L.B)<input name="color" value="${esc(v.color)}"></label>
    <label>Vidrio (ej. MATE)<input name="tvidrio" value="${esc(v.tvidrio)}"></label>
    <label>Junto a la esquina (ej. tp 85)<input name="esquina" value="${esc(v.esquina)}"></label>
@@ -547,13 +549,13 @@ function prepararForm(){
 }
 function cambiaConfig(){
   const f = document.getElementById("fv"), b = buscar(f.config.value);
-  const js = b.s.junquillos_por_grosor_vidrio_mm, usa = js && b.c.piezas.some(p => p.perfil === "junquillo");
+  const tiene = b.c.piezas.some(p => p.perfil === "junquillo"), js = b.s.junquillos_por_grosor_vidrio_mm, usa = tiene && js;
   const antes = f.junquillo.value || f.dataset.junq;
-  f.junquillo.innerHTML = `<option value="">Sin indicar</option>` + (usa ? Object.keys(js).map(g =>
-    `<optgroup label="Vidrio ${g} mm"><option value="${g}">${g} mm, sin referencia</option>${js[g].map(r => `<option value="${g}|${r}">${g} mm — ${r}</option>`).join("")}</optgroup>`).join("") : "");
+  f.junquillo.innerHTML = `<option value="">No lleva junquillo</option><option value="si">Sí, sin indicar grosor</option>` + (usa ? Object.keys(js).map(g =>
+    `<optgroup label="Sí, vidrio de ${g} mm"><option value="${g}">${g} mm, sin referencia</option>${js[g].map(r => `<option value="${g}|${r}">${g} mm — ${r}</option>`).join("")}</optgroup>`).join("") : "");
   f.junquillo.value = antes; f.dataset.junq = "";
   if (f.junquillo.selectedIndex < 0) f.junquillo.value = "";
-  document.getElementById("lj").style.display = usa ? "" : "none";
+  document.getElementById("lj").style.display = tiene ? "" : "none";
   const ops = aperturas(b), aa = f.apertura.value || f.dataset.aper;
   f.dataset.aper = "";
   f.apertura.innerHTML = `<option value="">Sin indicar</option>` + ops.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
