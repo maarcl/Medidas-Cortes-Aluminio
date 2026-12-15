@@ -37,3 +37,4 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - Editar `plantilla.html` y regenerar `index.html` (`regenerar.command` en el Mac o `python3 regenerar.py`). **Subir `VERSION` en sw.js en cada cambio.**
 - Barras: cada barra se puede marcar como cortada (se guarda en el pedido, `cortadas`, y va en las copias).
 - Botón «Compartir» (pedido suelto o todos): abre el menú de compartir (AirDrop…) o descarga el archivo; se recibe con «Cargar copia».
+- Interfaz (15/12/2026): estilo «plano técnico» elegido por Marc (fondo #0F2A47 con cuadrícula, acento amarillo #F2C14E, IBM Plex Sans/Mono en `fuentes/`). Pestañas fijas abajo (Ventanas, Barras, Vidrios, Imprimir); ventanas como fichas con dibujo; añadir ventana en 3 pasos (tocar tipo, ancho/alto, cantidad) con «Más datos» plegado y marco/vidrio en vivo. La hoja impresa no cambia.

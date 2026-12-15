@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medidas y Cortes para Aluminio</title>
-<meta name="theme-color" content="#11161d">
+<meta name="theme-color" content="#0F2A47">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -13,50 +13,102 @@
 <link rel="icon" href="iconos/icono-192.png">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
 <style>
-/* El oscuro es solo de pantalla: el papel y su vista previa van en claro. */
-:root{color-scheme:light;--azul:#0b4f8a;--boton:#0b4f8a;--gris:#5b6672;--linea:#c9d1d9;--fondo:#fff;--caja:#fff;--campo:#fff;--texto:#17202a;--medida:#17202a;--pieza:#bcd7ee;--ptexto:#17202a;--raya:#d5dbe1;--aviso:#8a4b00;--rojo:#b3261e}
-@media screen{:root{color-scheme:dark;--azul:#8cc4ff;--boton:#1f6fc4;--gris:#a3b1c0;--linea:#3a4756;--fondo:#11161d;--caja:#1b232d;--campo:#11161d;--texto:#edf2f7;--medida:#8cc4ff;--pieza:#2566a8;--ptexto:#fff;--raya:#39444f;--aviso:#ffc069;--rojo:#ff8a80}}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fondo)}
-main{max-width:1060px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-@media screen{main{padding-top:max(20px,env(safe-area-inset-top))}}
-h1{font-size:28px;margin:0 0 14px}h2{font-size:23px;margin:26px 0 10px}h3{font-size:19px;margin:0 0 6px}
-button{font:inherit;font-weight:600;min-height:52px;padding:10px 22px;border-radius:10px;border:2px solid var(--azul);background:transparent;color:var(--azul);cursor:pointer}
-button.p{background:var(--boton);border-color:var(--boton);color:#fff}
-button:hover{filter:brightness(1.15)}
-button.x{border-color:var(--rojo);color:var(--rojo)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
-.caja{background:var(--caja);border:1px solid var(--linea);border-radius:12px;padding:18px;margin:0 0 16px}
-label{display:block;flex:1 1 170px;font-weight:600;font-size:15px}
-label.ancha{flex-basis:320px}
-input,select{display:block;width:100%;font:inherit;min-height:52px;padding:8px 12px;margin-top:4px;border:2px solid var(--linea);border-radius:10px;background:var(--campo);color:inherit}
-table{border-collapse:collapse;width:100%;margin:8px 0;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
-th{font-size:14px;color:var(--gris)}
-td.n,th.n{text-align:right;white-space:nowrap}
-.tabla{overflow-x:auto}
-.m,.dib + .tabla b{font-weight:700;color:var(--medida)}
-.aviso{color:var(--aviso);font-size:14px}.error{color:var(--rojo);font-weight:600}.nota{color:var(--gris);font-size:14px}
-.tabs{margin:0 0 16px}
-.grande{color:var(--medida);font-size:22px;font-weight:700}
-.barra{margin:0;padding:14px 0 6px;border-top:2px solid var(--linea);break-inside:avoid}
-.dib{display:flex;height:38px;border:1px solid var(--gris);background:repeating-linear-gradient(45deg,var(--caja) 0 5px,var(--raya) 5px 9px);margin:3px 0}
-.dib span{color:var(--ptexto);background:var(--pieza);border-right:2px solid var(--caja);font-size:13px;font-weight:600;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0}
-.marca{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gris);margin:0 0 4px}
-.hechas{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
-.hechas button{min-width:120px}
-button.ok{background:#1e7a46;border-color:#1e7a46;color:#fff}
-.prog{font-weight:700;color:var(--medida)}
-.barra.lista .dib,.barra.lista .tabla{opacity:.45}
-.ped{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fuentes/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fuentes/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fuentes/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:PlexMono;font-weight:500;font-display:swap;src:url(fuentes/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:PlexMono;font-weight:600;font-display:swap;src:url(fuentes/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
+/* Pantalla: estilo «plano técnico». El papel (impresión) va aparte, en claro. */
+:root{--fondo:#0F2A47;--caja:#123153;--caja2:#17406A;--linea:#3E6A96;--texto:#F2F6FA;--gris:#A9C1D9;--acento:#F2C14E;--sobre:#0F2A47;--pieza:#3A6E9E;--ok:#8FD6A5;--rojo:#FF9C8A;--aviso:#F2C14E;--medida:#F2F6FA;--azul:#F2C14E;
+ --sans:Plex,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:PlexMono,ui-monospace,Menlo,monospace;--curva:cubic-bezier(.32,.72,0,1);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background-color:var(--fondo);min-height:100%;
+ background-image:linear-gradient(rgba(169,193,217,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(169,193,217,.05) 1px,transparent 1px);background-size:24px 24px}
+body{margin:0;font:17px/1.4 var(--sans);color:var(--texto)}
+main{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:30px;line-height:1.1;margin:4px 0 4px;font-weight:700}
+h2{font-size:20px;margin:22px 0 10px;font-weight:700}
+h3{font-size:18px;margin:0;font-weight:700}
+p{margin:0}
+.mono,.m{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+.sub,.nota{color:var(--gris);font-size:14px}
+.marca{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:6px 0 10px}
+.aviso{color:var(--aviso);font-size:14px}.error{color:var(--rojo);font-weight:600;font-size:15px}
+button,.boton{font:600 16px var(--sans);min-height:48px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--linea);background:transparent;color:var(--texto);cursor:pointer;transition:transform .2s var(--curva),background .2s,border-color .2s}
+button:active{transform:scale(.97)}
+button.p{background:var(--acento);border-color:var(--acento);color:var(--sobre);font-weight:700}
+button.grande{width:100%;min-height:58px;font-size:18px;border-radius:14px}
+button.x{color:var(--rojo);border-color:rgba(255,156,138,.5)}
+button.link{border:0;padding:0 2px;min-height:44px;color:var(--acento);background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.entre{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:14px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin:12px 0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:var(--gris)}
+input,select{width:100%;font:500 17px var(--sans);min-height:50px;padding:8px 12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--caja);color:var(--texto)}
+input.num{font:600 26px var(--mono);min-height:62px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),linear-gradient(135deg,var(--gris) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+/* Barra de pestañas */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(15,42,71,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--linea);padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+.tabbar div{max-width:760px;margin:0 auto;display:flex}
+.tabbar button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--gris);min-height:60px;padding:8px 0 6px}
+.tabbar button[aria-current=page]{color:var(--acento)}
+.tabbar svg{width:24px;height:24px}
+/* Fichas de ventana */
+.ficha{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--caja);font-weight:400;padding:14px;border-radius:14px}
+.ficha svg{flex:none}
+.ficha .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ficha.abierta{border-color:var(--acento);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.detalle{border:1.5px solid var(--acento);border-top:0;border-radius:0 0 14px 14px;padding:4px 14px 14px;background:var(--caja);margin-top:-10px}
+.piezas{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.piezas td{padding:7px 4px;border-bottom:1px solid rgba(62,106,150,.6);vertical-align:top}
+.piezas td.n{text-align:right;white-space:nowrap}
+.piezas .perf{color:var(--gris);font-size:13px}
+/* Hoja (formulario de ventana) */
+.hojaform{position:fixed;inset:0;z-index:10;background:var(--fondo);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:sube .45s var(--curva)}
+.hojaform form{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
+@keyframes sube{from{transform:translateY(40px);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+.paso{display:flex;flex-direction:column;gap:8px}
+.paso>b{font-size:16px}
+.tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tipo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;background:var(--caja);font-size:13px;line-height:1.2;font-weight:600;color:var(--texto);min-height:96px}
+.tipo span{display:block;font-weight:400;color:var(--gris)}
+.tipo[aria-pressed=true]{border:2px solid var(--acento);background:var(--caja2);color:var(--acento)}
+.dos{display:flex;gap:10px}.dos label{flex:1}
+.contador{display:flex;align-items:center;border:1.5px solid var(--linea);border-radius:12px;overflow:hidden}
+.contador button{width:56px;min-height:50px;border:0;border-radius:0;font-size:24px;padding:0;background:var(--caja)}
+.contador input{width:60px;border:0;border-radius:0;text-align:center;font:600 20px var(--mono);min-height:50px;padding:0;background:transparent}
+details.mas{border:1.5px solid var(--linea);border-radius:12px;background:var(--caja)}
+details.mas summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:600}
+details.mas summary::-webkit-details-marker{display:none}
+details.mas summary::after{content:"›";color:var(--gris);font-size:22px;transition:transform .3s var(--curva)}
+details.mas[open] summary::after{transform:rotate(90deg)}
+details.mas .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:4px 14px 14px}
+/* Barras */
+.progreso{height:6px;border-radius:3px;background:var(--linea);margin:8px 0 4px;overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--acento);border-radius:3px;transition:width .5s var(--curva)}
+.barra{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dib{display:flex;height:24px;border:1px solid var(--texto);border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,transparent 0 4px,var(--linea) 4px 6px)}
+.dib i{height:100%;background:var(--pieza);border-right:2px solid var(--caja);flex:none}
+.cotas{display:flex;font:600 14px var(--mono)}.cotas span{text-align:center;overflow:hidden;white-space:nowrap;flex:none}
+.cortes{font-size:14px;color:var(--gris)}
+.cortes b{color:var(--texto);font-family:var(--mono)}
+.hechas{display:flex;flex-wrap:wrap;gap:8px}
+.hechas button{flex:1 1 110px}
+.hechas button.ok{background:var(--ok);border-color:var(--ok);color:var(--sobre);font-weight:700}
+.barra.lista-hecha .dib,.barra.lista-hecha .cotas,.barra.lista-hecha .cortes{opacity:.45}
+.anima .aparece{animation:aparece .5s var(--curva) both}
+.por{font-family:var(--sans);font-weight:400;margin:0 .18em;opacity:.75}
+@keyframes aparece{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Papel: solo las hojas de las ventanas. Medidas en mm/pt para que la vista
    en pantalla sea igual que lo impreso y se pueda medir si cabe en 1 hoja. */
-.papel{display:none;--k:1;--cols:2;color-scheme:light;--azul:#0b4f8a;--gris:#5b6672;--linea:#c9d1d9;--caja:#fff;--texto:#17202a;--medida:#17202a;--aviso:#8a4b00;--rojo:#b3261e;background:#fff;color:#17202a;font-size:calc(11pt*var(--k));line-height:1.3}
+.papel{display:none;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;--k:1;--cols:2;color-scheme:light;--azul:#0b4f8a;--gris:#5b6672;--linea:#c9d1d9;--caja:#fff;--texto:#17202a;--medida:#17202a;--aviso:#8a4b00;--rojo:#b3261e;background:#fff;color:#17202a;font-size:calc(11pt*var(--k));line-height:1.3}
 .vista{overflow-x:auto}
-.vista h1,.vista .tabs,.vista .sec{display:none}
+
 .vista .papel{display:block;width:210mm;min-height:297mm;padding:12mm;margin:0 auto 20px;box-shadow:0 2px 16px rgba(0,0,0,.6)}
-.info{font-weight:600;color:var(--azul)}
+.info{font-weight:600;color:var(--acento)}
 .cab{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.5pt solid #17202a;padding-bottom:1.5mm;margin-bottom:4mm}
 .cab b{font-size:15pt}.cab .nota{font-size:10pt}
 .hojas{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4mm 5mm}
@@ -72,6 +124,7 @@ button.ok{background:#1e7a46;border-color:#1e7a46;color:#fff}
 .papel .nota,.papel .aviso{font-size:calc(8.5pt*var(--k))}.papel .error{font-size:calc(10pt*var(--k))}
 @page{size:A4;margin:12mm}
 @media print{
+ html{background:#fff!important}
  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  main{max-width:none;padding:0}
  .vista > :not(.papel){display:none!important}
@@ -284,12 +337,13 @@ function vidriosPedido(calcs){
 const CLAVE = "cortes.pedidos.v1", app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const ang = c => c.map(x => x + "°").join(" / ");
-let pedidos = [], actual = null, tab = "ventanas", editando = null, fallo = "";
+// Estado de pantalla: pedido abierto, pestaña, ficha desplegada, formulario.
+let animar = true, pedidos = [], actual = null, tab = "ventanas", abierta = null, form = null, nuevoPed = false, fallo = "";
 try { pedidos = JSON.parse(localStorage.getItem(CLAVE)) || []; }
 catch (e){ fallo = "No se han podido leer los pedidos guardados."; }
 function guardar(){
   try { localStorage.setItem(CLAVE, JSON.stringify(pedidos)); return true; }
-  catch (e){ alert("ATENCIÓN: el navegador no ha podido guardar el pedido."); return false; }
+  catch (e){ alert("ATENCIÓN: no se ha podido guardar el pedido."); return false; }
 }
 // Comparte (AirDrop, Mensajes…) si el dispositivo sabe; si no, descarga el archivo.
 async function guardarCopia(lista, nombre){
@@ -308,13 +362,12 @@ async function guardarCopia(lista, nombre){
   } catch (e){ if (e.name === "AbortError") return; }
   const url = URL.createObjectURL(new Blob([datos], {type: "application/json"}));
   const a = document.createElement("a");
-  a.href = url;
-  a.download = fichero;
+  a.href = url; a.download = fichero;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   aviso("Copia creada: búscala en Descargas (" + a.download + ").");
 }
-function aviso(t, mal){ const m = document.getElementById("mc"); if (m){ m.textContent = t; m.className = mal ? "error" : ""; } }
+function aviso(t, mal){ const m = document.getElementById("mc"); if (m){ m.textContent = t; m.className = mal ? "error" : "sub"; } }
 // Comprueba y limpia lo que viene del archivo antes de aceptarlo.
 function leerCopia(txt){
   const d = JSON.parse(txt), malo = () => { throw new Error("formato"); };
@@ -358,46 +411,165 @@ function cargarCopia(txt){
 }
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const ped = () => pedidos.find(p => p.id === actual);
+const titulo = p => p.obra || p.cliente || p.numero || "Pedido";
+const numHojas = b => Number((/_(\d)h/.exec(b.c.id) || [0, 1])[1]);
+const dim = (a, b) => `${fmt(a)}<span class="por">×</span>${fmt(b)}`;
+const uds = n => n + " ud" + (n === 1 ? "" : "s");
+
+// Dibujo pequeño de la ventana (fichas y botones de tipo).
+function mini(b, color, w, h, apertura){
+  w = w || 64; h = h || 50;
+  const n = numHojas(b), my = h / 2, L = (a, c, d, e) => `M${a.toFixed(1)} ${c.toFixed(1)}L${d.toFixed(1)} ${e.toFixed(1)}`;
+  let d = "";
+  for (let i = 1; i < n; i++){ const x = 3 + (w - 6) * i / n; d += L(x, 7, x, h - 7); }
+  if (b.s.tipo === "corredera"){
+    const a = w * .3, z = w * .7;
+    d += L(a, my, z, my) + `M${a + 5} ${my - 4}L${a} ${my}L${a + 5} ${my + 4}M${z - 5} ${my - 4}L${z} ${my}L${z - 5} ${my + 4}`;
+  } else for (let i = 0; i < n; i++){
+    const cx = 3 + (w - 6) * (i + .5) / n;
+    let izq = n === 2 && i === 1;
+    if (n === 1 && apertura) izq = apertura[2] === "i";
+    const k = izq ? -6 : 6;
+    d += `M${cx - k} ${my - 9}L${cx + k} ${my}L${cx - k} ${my + 9}`;
+  }
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="${w - 6}" height="${h - 6}" rx="1"/><path d="${d}"/></svg>`;
+}
+const ICON = {
+  ventanas: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/>',
+  barras: '<path d="M2 9h20M2 15h20M9 9v6M16 9v6"/>',
+  vidrios: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8l5-3M9 13l7-4"/>',
+  imprimir: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M7 14h10v7H7z"/>'
+};
+const icono = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 function pintar(){
   const p = ped();
-  app.className = p && tab === "imprimir" ? "vista" : "";
+  app.className = (p && tab === "imprimir" ? "vista" : "") + (animar ? " anima" : "");
+  animar = false;
   app.innerHTML = p ? pantallaPedido(p) : pantallaLista();
-  if (p && document.getElementById("fv")) cambiaConfig();
+  document.body.style.overflow = form ? "hidden" : "";
+  if (form) prepararForm();
   if (p && tab === "imprimir") ajustar();
 }
 // Al imprimir (botón o Cmd+P) desde cualquier pestaña sale solo el papel.
 addEventListener("beforeprint", () => { if (ped()){ app.classList.add("vista"); ajustar(); } });
 addEventListener("afterprint", () => { if (tab !== "imprimir") app.classList.remove("vista"); });
+
 function pantallaLista(){
+  const tarj = pedidos.slice().reverse().map((p, i) => `<div class="caja aparece" style="animation-delay:${Math.min(i, 8) * 40}ms;display:flex;flex-direction:column;gap:10px">
+    <button class="ficha" style="border:0;padding:0;background:none" data-a="abrir" data-id="${p.id}"><div class="t"><h3>${esc(titulo(p))}</h3>
+    <span class="sub">${esc([p.cliente !== titulo(p) ? p.cliente : "", p.fecha].filter(Boolean).join(" · "))}${p.fecha || p.cliente ? " · " : ""}${p.ventanas.reduce((s, v) => s + v.cantidad, 0)} ventanas</span></div><span class="sub" style="font-size:22px">›</span></button>
+    <div class="fila"><button data-a="compartir" data-id="${p.id}" style="flex:1">Compartir</button><button class="x" data-a="borrarPedido" data-id="${p.id}">Borrar</button></div></div>`).join("");
   return `<p class="marca">Medidas y Cortes para Aluminio</p><h1>Pedidos</h1>${fallo ? `<p class="error">${fallo}</p>` : ""}
-  <form class="caja" id="fp"><h3>Nuevo pedido</h3><div class="fila">
-  <label>Calle<input name="obra"></label><label>Cliente<input name="cliente"></label>
-  <button class="p">Crear pedido</button></div><p class="error" id="ep"></p></form>` +
-  (pedidos.length ? pedidos.slice().reverse().map(p => `<div class="caja ped"><div><h3>${esc(titulo(p))}</h3>
-  <span class="nota">${esc(p.cliente)}${p.cliente ? " · " : ""}${esc(p.fecha)} · ${p.ventanas.length} líneas de ventana</span></div>
-  <div class="fila"><button class="p" data-a="abrir" data-id="${p.id}">Abrir</button><button data-a="compartir" data-id="${p.id}">Compartir</button><button class="x" data-a="borrarPedido" data-id="${p.id}">Borrar</button></div></div>`).join("")
-  : `<p class="nota">Todavía no hay pedidos. Crea el primero arriba.</p>`) +
-  `<div class="caja"><h3>Copia de los pedidos</h3><p class="nota">Para pasarlos al iPhone o a otro ordenador, o tenerlos guardados por si acaso. En el iPhone y el Mac se abre el menú de compartir (AirDrop, Mensajes…). Para recibirlos, pulsa «Cargar copia» y elige el archivo. Al cargar una copia no se borra ningún pedido.</p>
-  <div class="fila"><button data-a="copia">Guardar copia</button><button data-a="cargar">Cargar copia</button></div>
-  <input type="file" id="fc" accept=".json,application/json" hidden style="display:none"><p id="mc" role="status"></p></div>`;
+  ${nuevoPed ? `<form class="caja aparece" id="fp" style="display:flex;flex-direction:column;gap:12px;margin:14px 0"><h3>Nuevo pedido</h3>
+    <label>Calle<input name="obra" autocomplete="off"></label><label>Cliente<input name="cliente" autocomplete="off"></label>
+    <p class="error" id="ep" role="alert"></p><div class="fila"><button class="p" style="flex:1">Crear pedido</button><button type="button" data-a="cancelarPedido">Cancelar</button></div></form>`
+  : `<div style="margin:14px 0"><button class="p grande" data-a="nuevoPedido">+ Nuevo pedido</button></div>`}
+  ${pedidos.length ? `<div class="lista">${tarj}</div>` : `<p class="sub" style="margin:8px 0 0">Todavía no hay pedidos. Crea el primero con el botón de arriba.</p>`}
+  <h2>Copia de los pedidos</h2><div class="caja" style="display:flex;flex-direction:column;gap:10px">
+  <p class="sub">Cada aparato guarda sus propios pedidos. Para pasarlos al iPhone o a otro ordenador: «Compartir» en un pedido, o «Guardar copia» para todos (AirDrop, Mensajes…). En el otro aparato, «Cargar copia» y elige el archivo. Cargar una copia no borra ningún pedido.</p>
+  <div class="fila"><button data-a="copia" style="flex:1">Guardar copia</button><button data-a="cargar" style="flex:1">Cargar copia</button></div>
+  <input type="file" id="fc" accept=".json,application/json" hidden style="display:none"><p id="mc" role="status" class="sub"></p></div>`;
 }
-const titulo = p => p.obra || p.cliente || p.numero || "Pedido";
 function pantallaPedido(p){
-  const calcs = p.ventanas.map(calcular);
-  const todo = tab === "imprimir";
-  const B = (id, t) => `<button class="${tab === id ? "p" : ""}" data-a="tab" data-id="${id}">${t}</button>`;
+  const calcs = p.ventanas.map(calcular), total = p.ventanas.reduce((s, v) => s + v.cantidad, 0);
+  const T = (id, t) => `<button data-a="tab" data-id="${id}" ${tab === id ? 'aria-current="page"' : ""}>${icono(id)}${t}</button>`;
   // El papel se pinta siempre (oculto): al imprimir solo salen las ventanas.
-  return `<div class="fila noimp" style="margin-bottom:16px"><button data-a="lista">← Pedidos</button>
-  ${todo ? `<button data-a="tab" data-id="ventanas">← Volver al pedido</button>` : ""}<button class="p" data-a="imprimir">Imprimir</button><button data-a="compartir" data-id="${p.id}">Compartir</button>${todo ? `<span class="info" id="info"></span>` : ""}</div>
-  <h1>${esc(titulo(p))}</h1>
+  return `<div class="entre"><button class="link" data-a="lista">‹ Pedidos</button><button class="link" data-a="compartir" data-id="${p.id}">Compartir</button></div>
+  <h1>${esc(titulo(p))}</h1><p class="sub">${esc([p.cliente !== titulo(p) ? p.cliente : "", p.fecha].filter(Boolean).join(" · "))}${p.cliente || p.fecha ? " · " : ""}${total} ventana${total === 1 ? "" : "s"}</p>
   <div class="papel"><div class="cab">${cabecera(p)}</div>${calcs.length ? `<div class="hojas">${calcs.map(hojaVentana).join("")}</div>` : `<p class="nota">Sin ventanas.</p>`}</div>
-  <div class="fila tabs">${B("ventanas", "Ventanas")}${B("barras", "Barras")}${B("vidrios", "Vidrios")}${B("imprimir", "Vista para imprimir")}</div>
-  <section class="sec" ${ver("ventanas")}>${datosPedido(p)}${formVentana(p)}<div class="ed"><h2>Ventanas</h2>${calcs.map(htmlVentana).join("") || `<p class="nota">Añade la primera ventana.</p>`}</div></section>
-  <section class="sec" ${ver("barras")}>${htmlBarras(calcs)}</section>
-  <section class="sec" ${ver("vidrios")}>${htmlVidrios(calcs)}</section>`;
+  <section>${tab === "ventanas" ? tabVentanas(p, calcs) : tab === "barras" ? htmlBarras(calcs) : tab === "vidrios" ? htmlVidrios(calcs) : tabImprimir(calcs)}</section>
+  <nav class="tabbar" aria-label="Partes del pedido"><div>${T("ventanas", "Ventanas")}${T("barras", "Barras")}${T("vidrios", "Vidrios")}${T("imprimir", "Imprimir")}</div></nav>
+  ${form ? formVentana(p) : ""}`;
 }
-const ver = id => tab === id ? "" : `style="display:none"`;
+function tabVentanas(p, calcs){
+  return `<div class="lista">${calcs.map((r, i) => fichaVentana(r, i)).join("")}</div>
+  <button class="p grande" data-a="nueva">+ Añadir ventana</button>
+  ${calcs.length ? `<p class="sub" style="text-align:center;margin-top:8px">Toca una ventana para ver sus piezas, cambiarla o borrarla.</p>` : `<p class="sub" style="text-align:center;margin-top:8px">Añade la primera ventana del pedido.</p>`}
+  <details class="mas" style="margin-top:22px"><summary>Datos del pedido</summary><div class="rejilla">${[["obra", "Calle"], ["cliente", "Cliente"]].map(([k, t]) =>
+  `<label>${t}<input data-ped="${k}" value="${esc(p[k])}" autocomplete="off"></label>`).join("")}</div></details>`;
+}
+function fichaVentana(r, i){
+  const v = r.v, ab = abierta === v.id;
+  const cab = `<button class="ficha aparece${ab ? " abierta" : ""}" style="animation-delay:${Math.min(i, 8) * 40}ms" data-a="ficha" data-id="${v.id}" aria-expanded="${ab}">
+  ${r.s ? mini(r, ab ? "var(--acento)" : "var(--texto)", 64, 50, v.apertura) : ""}
+  <div class="t"><div class="entre"><h3>${esc(v.nombre)}</h3><span class="sub">${uds(v.cantidad)}</span></div>
+  <span class="sub">${r.c ? esc(r.c.nombre) : "Configuración desconocida"}</span>
+  <span class="mono" style="font-size:19px">${dim(v.ancho, v.alto)}</span>
+  ${r.error ? `<span class="error">${esc(r.error)}</span>` : `<span class="sub">Marco <span class="mono">${dim(r.L, r.H)}</span> · Vidrio <span class="mono">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</span></span>`}</div></button>`;
+  if (!ab) return `<div>${cab}</div>`;
+  return `<div style="grid-column:1/-1">${cab}<div class="detalle">
+  <p class="sub" style="padding-top:12px">${r.s ? esc(r.s.sistema) : ""}${v.color ? " · color " + esc(v.color) : ""}${v.tvidrio ? " · vidrio " + esc(v.tvidrio) : ""}${v.notas ? " · " + esc(v.notas) : ""}</p>
+  ${r.c && r.c.origen === SIN_COMPROBAR ? `<p class="aviso">Medidas de catálogo, sin comprobar en taller</p>` : ""}
+  ${r.error ? "" : `<table class="piezas"><tbody>${r.piezas.map(x => `<tr><td>${esc(x.nombre)}<div class="perf">${esc(x.perfil)} · ${ang(x.cortes)}</div>${x.nota ? `<div class="sub">${esc(x.nota)}</div>` : ""}</td><td class="n mono" style="font-size:17px">${fmt(x.medida)}</td><td class="n sub">${uds(x.uds * v.cantidad)}</td></tr>`).join("")}
+  <tr><td>Vidrio</td><td class="n mono" style="font-size:17px">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</td><td class="n sub">${r.vidrio ? uds(r.vidrio.uds * v.cantidad) : ""}</td></tr></tbody></table>`}
+  <div class="fila"><button class="p" data-a="editar" data-id="${v.id}" style="flex:1">Cambiar</button><button data-a="duplicar" data-id="${v.id}" style="flex:1">Duplicar</button><button class="x" data-a="borrar" data-id="${v.id}">Borrar</button></div></div></div>`;
+}
+function siguienteNombre(p){ let n = 1; while (p.ventanas.some(v => v.nombre === "T" + n)) n++; return "T" + n; }
+function formVentana(p){
+  const ed = p.ventanas.find(x => x.id === form.id);
+  const ult = p.ventanas[p.ventanas.length - 1] || {};
+  const v = ed || form.base || {color: ult.color, nombre: siguienteNombre(p), config: ult.config && buscar(ult.config) ? ult.config : SISTEMAS[0].configuraciones[0].id, cantidad: 1};
+  const sist = (buscar(v.config) || {s: SISTEMAS[0]}).s;
+  return `<div class="hojaform" role="dialog" aria-modal="true" aria-label="${ed ? "Cambiar ventana" : "Nueva ventana"}"><form id="fv" data-aper="${esc(v.apertura)}" data-junq="${esc(v.junquillo)}" autocomplete="off">
+  <div class="entre" style="align-items:center"><button type="button" class="link" data-a="cerrar">Cancelar</button><b id="tf">${ed ? "Cambiar " : "Nueva ventana · "}${esc(v.nombre)}</b><span style="width:70px"></span></div>
+  <div class="paso"><b>1. ¿Qué ventana es?</b>
+   <label style="flex-direction:row;align-items:center;gap:8px">Serie<select name="sistema" style="min-height:44px;font-size:15px">${SISTEMAS.map((s, i) => `<option value="${i}" ${s === sist ? "selected" : ""}>${esc(s.sistema)}</option>`).join("")}</select></label>
+   <input type="hidden" name="config" value="${esc(v.config)}"><div class="tipos" id="tipos">${tipos(sist, v.config)}</div>
+   <p class="aviso" id="av"></p></div>
+  <div class="paso"><b>2. Medida de obra (mm)</b><div class="dos">
+   <label>Ancho<input class="num" name="ancho" inputmode="decimal" enterkeyhint="next" value="${v.ancho ? fmt(v.ancho) : ""}" placeholder="0"></label>
+   <label>Alto<input class="num" name="alto" inputmode="decimal" enterkeyhint="done" value="${v.alto ? fmt(v.alto) : ""}" placeholder="0"></label></div>
+   <p class="sub" id="prev" aria-live="polite"></p></div>
+  <div class="entre" style="align-items:center"><b>3. Cuántas</b><div class="contador"><button type="button" data-a="menos" aria-label="Una menos">−</button><input name="cantidad" inputmode="numeric" value="${v.cantidad}" aria-label="Cantidad"><button type="button" data-a="mas" aria-label="Una más">+</button></div></div>
+  <details class="mas"${v.apertura || v.junquillo || v.color || v.tvidrio || v.esquina || v.notas ? " open" : ""}><summary><span>Más datos <span class="sub">(opcional)</span></span></summary><div class="rejilla">
+   <label>Nombre<input name="nombre" value="${esc(v.nombre)}"></label>
+   <label id="la">Apertura<select name="apertura"></select></label>
+   <label id="lj">Grosor de vidrio / junquillo<select name="junquillo"></select></label>
+   <label>Color (ej. L.B)<input name="color" value="${esc(v.color)}"></label>
+   <label>Vidrio (ej. MATE)<input name="tvidrio" value="${esc(v.tvidrio)}"></label>
+   <label>Junto a la esquina (ej. tp 85)<input name="esquina" value="${esc(v.esquina)}"></label>
+   <label style="grid-column:1/-1">Notas (persiana, tubo…)<input name="notas" value="${esc(v.notas)}"></label></div></details>
+  <p class="error" id="ev" role="alert"></p>
+  <button class="p grande" id="bf">${ed ? "Guardar cambios" : "Añadir " + esc(v.nombre)}</button></form></div>`;
+}
+const corto = c => c.nombre.replace(/^(Corredera|Ventana de)\s+/i, "");
+function tipos(s, id){
+  return s.configuraciones.map(c => { const sel = c.id === id;
+    return `<button type="button" class="tipo" data-a="tipo" data-id="${c.id}" aria-pressed="${sel}">${mini({s, c}, sel ? "var(--acento)" : "var(--texto)", 52, 40)}${esc(s.tipo === "corredera" ? "Corredera" : "Practicable")}<span>${esc(corto(c))}</span></button>`; }).join("");
+}
+function prepararForm(){
+  const f = document.getElementById("fv");
+  if (!f) return;
+  cambiaConfig(); vistaPrevia();
+  if (!f.ancho.value) setTimeout(() => f.ancho.focus({preventScroll: true}), 350);
+}
+function cambiaConfig(){
+  const f = document.getElementById("fv"), b = buscar(f.config.value);
+  const js = b.s.junquillos_por_grosor_vidrio_mm, usa = js && b.c.piezas.some(p => p.perfil === "junquillo");
+  const antes = f.junquillo.value || f.dataset.junq;
+  f.junquillo.innerHTML = `<option value="">Sin indicar</option>` + (usa ? Object.keys(js).map(g =>
+    `<optgroup label="Vidrio ${g} mm"><option value="${g}">${g} mm, sin referencia</option>${js[g].map(r => `<option value="${g}|${r}">${g} mm — ${r}</option>`).join("")}</optgroup>`).join("") : "");
+  f.junquillo.value = antes; f.dataset.junq = "";
+  if (f.junquillo.selectedIndex < 0) f.junquillo.value = "";
+  document.getElementById("lj").style.display = usa ? "" : "none";
+  const ops = aperturas(b), aa = f.apertura.value || f.dataset.aper;
+  f.dataset.aper = "";
+  f.apertura.innerHTML = `<option value="">Sin indicar</option>` + ops.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+  f.apertura.value = ops.some(o => o[0] === aa) ? aa : "";
+  document.getElementById("la").style.display = ops.length ? "" : "none";
+  document.getElementById("av").textContent = b.c.origen === SIN_COMPROBAR ? "Medidas de catálogo, sin comprobar en taller" : "";
+}
+// Marco y vidrio mientras se escribe.
+function vistaPrevia(){
+  const f = document.getElementById("fv"), o = document.getElementById("prev");
+  const a = num(f.ancho.value), h = num(f.alto.value);
+  if (isNaN(a) || isNaN(h)){ o.innerHTML = "Escribe ancho y alto para ver el marco y el vidrio."; return; }
+  const r = calcular({config: f.config.value, ancho: a, alto: h, cantidad: 1});
+  o.innerHTML = r.error ? `<span class="error">${esc(r.error)}</span>` : `Marco <span class="mono" style="color:var(--texto)">${dim(r.L, r.H)}</span> · Vidrio <span class="mono" style="color:var(--texto)">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</span>`;
+}
+const cabecera = p => `<div>${[p.cliente, p.obra].filter(Boolean).map(x => `<b>${esc(x)}</b>`).join(" · ")}</div><span class="nota">${esc(p.fecha)}</span>`;
 // Prueba formatos de mayor a menor tamaño y se queda con el más grande que
 // cabe en 1 hoja A4; si ninguno cabe, el más grande que cabe en 2, y así.
 // Un formato en el que alguna lista no cabe a lo ancho se descarta.
@@ -427,62 +599,7 @@ function ajustar(){
   const info = document.getElementById("info");
   if (info) info.textContent = menos === 1 ? "Cabe en 1 hoja A4" : `Ocupa ${menos} hojas A4`;
 }
-function datosPedido(p){
-  return `<div class="caja ed"><div class="fila">${[["obra", "Calle"], ["cliente", "Cliente"]].map(([k, t]) =>
-  `<label>${t}<input data-ped="${k}" value="${esc(p[k])}"></label>`).join("")}</div></div>`;
-}
-function formVentana(p){
-  let n = 1; while (p.ventanas.some(v => v.nombre === "T" + n)) n++;
-  const v = p.ventanas.find(x => x.id === editando) || {color: (p.ventanas[p.ventanas.length - 1] || {}).color, nombre: "T" + n, config: SISTEMAS[0].configuraciones[0].id, cantidad: 1};
-  const sist = (buscar(v.config) || {s: SISTEMAS[0]}).s;
-  return `<form class="caja ed" id="fv" data-aper="${esc(v.apertura)}" data-junq="${esc(v.junquillo)}"><h3>${editando ? "Cambiar ventana" : "Añadir ventana"}</h3><div class="fila">
-  <label>Nombre<input name="nombre" value="${esc(v.nombre)}"></label>
-  <label class="ancha">Sistema<select name="sistema">${SISTEMAS.map((s, i) => `<option value="${i}" ${s === sist ? "selected" : ""}>${esc(s.sistema)} (${esc(s.tipo)})</option>`).join("")}</select></label>
-  <label class="ancha">Configuración<select name="config">${opcConfig(sist, v.config)}</select></label>
-  <label>Ancho de obra (mm)<input name="ancho" inputmode="decimal" value="${v.ancho ? fmt(v.ancho) : ""}"></label>
-  <label>Alto de obra (mm)<input name="alto" inputmode="decimal" value="${v.alto ? fmt(v.alto) : ""}"></label>
-  <label>Cantidad<input name="cantidad" inputmode="numeric" value="${v.cantidad}"></label>
-  <label class="ancha" id="lj">Grosor de vidrio / junquillo (opcional)<select name="junquillo"></select></label>
-  <label class="ancha" id="la">Apertura (opcional)<select name="apertura"></select></label>
-  <label>Color (ej. L.B)<input name="color" value="${esc(v.color)}"></label>
-  <label>Vidrio (ej. MATE)<input name="tvidrio" value="${esc(v.tvidrio)}"></label>
-  <label>Junto a la esquina (ej. tp 85)<input name="esquina" value="${esc(v.esquina)}"></label>
-  <label class="ancha">Notas (persiana, tubo…)<input name="notas" value="${esc(v.notas)}"></label>
-  </div><p class="aviso" id="av"></p><p class="error" id="ev" role="alert"></p>
-  <div class="fila"><button class="p">${editando ? "Guardar cambios" : "Añadir ventana"}</button>${editando ? `<button type="button" data-a="cancelar">Cancelar</button>` : ""}</div></form>`;
-}
-const opcConfig = (s, id) => s.configuraciones.map(c => `<option value="${c.id}" ${c.id === id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("");
-function cambiaConfig(){
-  const f = document.getElementById("fv"), b = buscar(f.config.value);
-  const js = b.s.junquillos_por_grosor_vidrio_mm, usa = js && b.c.piezas.some(p => p.perfil === "junquillo");
-  const antes = f.junquillo.value || f.dataset.junq;
-  f.junquillo.innerHTML = `<option value="">Sin indicar</option>` + (usa ? Object.keys(js).map(g =>
-    `<optgroup label="Vidrio ${g} mm"><option value="${g}">${g} mm, sin referencia</option>${js[g].map(r => `<option value="${g}|${r}">${g} mm — ${r}</option>`).join("")}</optgroup>`).join("") : "");
-  f.junquillo.value = antes; f.dataset.junq = "";
-  if (f.junquillo.selectedIndex < 0) f.junquillo.value = "";
-  document.getElementById("lj").hidden = !usa;
-  document.getElementById("lj").style.display = usa ? "" : "none";
-  const ops = aperturas(b), aa = f.apertura.value || f.dataset.aper;
-  f.dataset.aper = "";
-  f.apertura.innerHTML = `<option value="">Sin indicar</option>` + ops.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
-  f.apertura.value = ops.some(o => o[0] === aa) ? aa : "";
-  document.getElementById("la").style.display = ops.length ? "" : "none";
-  document.getElementById("av").textContent = b.c.origen === SIN_COMPROBAR ? "⚠ Medidas de catálogo, sin comprobar en taller" : "";
-}
-function htmlVentana(r){
-  const v = r.v;
-  return `<div class="caja"><div class="ped"><h3>${esc(v.nombre)} — ${v.cantidad} ud${v.cantidad > 1 ? "s" : ""}</h3>
-  <div class="fila noimp ed"><button data-a="editar" data-id="${v.id}">Cambiar</button><button class="x" data-a="borrar" data-id="${v.id}">Borrar</button></div></div>
-  ${r.s ? `<div>${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>` : ""}
-  ${r.c && r.c.origen === SIN_COMPROBAR ? `<div class="aviso">⚠ Medidas de catálogo, sin comprobar en taller</div>` : ""}
-  <div>Obra ${fmt(v.ancho)} × ${fmt(v.alto)}${r.s ? ` → <span class="m">marco ${fmt(r.L)} × ${fmt(r.H)}</span>` : ""}</div>
-  ${r.error ? `<p class="error">${esc(r.error)} Esta ventana no entra en barras ni en vidrios.</p>` : `
-  <div class="tabla"><table><thead><tr><th>Perfil</th><th>Pieza</th><th class="n">Uds/ventana</th><th class="n">Total</th><th class="n">Medida</th><th>Ángulos</th></tr></thead><tbody>
-  ${r.piezas.map(p => `<tr><td>${esc(p.perfil)}</td><td>${esc(p.nombre)}${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ""}</td><td class="n">${p.uds}</td><td class="n">${p.uds * v.cantidad}</td><td class="n m">${fmt(p.medida)}</td><td>${ang(p.cortes)}</td></tr>`).join("")}
-  </tbody></table></div><div><b>Vidrio:</b> ${r.vidrio ? `<span class="m">${fmt(r.vidrio.ancho)} × ${fmt(r.vidrio.alto)}</span> — ${r.vidrio.uds} por ventana, ${r.vidrio.uds * v.cantidad} en total` : "vidrio sin dato"}</div>`}</div>`;
-}
-const cabecera = p => `<div>${[p.cliente, p.obra].filter(Boolean).map(x => `<b>${esc(x)}</b>`).join(" · ")}</div><span class="nota">${esc(p.fecha)}</span>`;
-const numHojas = b => Number((/_(\d)h/.exec(b.c.id) || [0, 1])[1]);
+
 // Apertura: la punta señala el lado de la manilla; la Λ es oscilobatiente.
 function aperturas(b){
   if (b.s.tipo !== "practicable") return [];
@@ -528,9 +645,16 @@ function hojaVentana(r){
   <div class="lis">${ps.map(([p]) => `<span>${esc(base(p))}</span><b>${fmt(p.medida)}</b><span>${p.uds * r.v.cantidad} ud${p.uds * r.v.cantidad > 1 ? "s" : ""}</span><i></i>`).join("")}</div>
   <div class="nota">${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>${r.c.origen === SIN_COMPROBAR ? `<div class="aviso">⚠ Medidas de catálogo, sin comprobar en taller</div>` : ""}</div></div>`;
 }
+
 function htmlErrores(calcs){
   const e = calcs.filter(r => r.error);
   return e.length ? `<p class="error">Falta en esta lista por error: ${e.map(r => esc(r.v.nombre)).join(", ")}</p>` : "";
+}
+
+function usos(g){
+  const n = new Set();
+  for (const b of g.barras) for (const p of b.piezas) n.add(p.nombre.replace(/ (horizontal|vertical)/g, ""));
+  return [...n].join(", ");
 }
 // Barras ya cortadas: se guardan por perfil + forma de la barra, así no se
 // pierden al reabrir. Si cambian las ventanas y una barra ya no existe, su marca se ignora.
@@ -548,44 +672,46 @@ function grupos(g){
 const hechasPerfil = g => [...grupos(g).values()].reduce((s, x) => s + x.hechas, 0);
 function htmlBarras(calcs){
   const reps = repartoPedido(calcs);
-  if (!reps.length) return `<h2>Barras</h2>${htmlErrores(calcs)}<p class="nota">Sin piezas.</p>`;
+  if (!reps.length) return `<h2>Barras</h2>${htmlErrores(calcs)}<p class="sub">Sin piezas. Añade ventanas en la pestaña Ventanas.</p>`;
   const total = reps.reduce((s, g) => s + g.barras.length, 0), hechas = reps.reduce((s, g) => s + hechasPerfil(g), 0);
-  return `<h2>Barras</h2>${htmlErrores(calcs)}
-  <div class="caja"><h3>1. Barras que necesitas</h3><div class="tabla"><table><thead><tr><th>Perfil</th><th>Para qué es</th><th class="n">Barras de ${T.largo_barra_mm}</th><th class="n">Cortadas</th></tr></thead><tbody>
-  ${reps.map(g => `<tr><td class="m">${esc(g.perfil)}</td><td>${esc(usos(g))}</td><td class="n grande">${g.barras.length}</td><td class="n prog">${hechasPerfil(g)} / ${g.barras.length}</td></tr>`).join("")}
-  </tbody></table></div>
-  <div class="ped"><span class="prog">${hechas === total ? "Todas las barras cortadas" : `Llevas ${hechas} de ${total} barras cortadas`}</span>${hechas ? `<button data-a="reiniciar">Desmarcar todo</button>` : ""}</div></div>
-  <div class="caja"><h3>2. Cómo cortar cada barra</h3><div>Cada dibujo es una barra entera. Corta de izquierda a derecha: lo azul son las piezas y lo rayado es lo que sobra. El disco (${T.disco_mm} mm) ya está descontado. Cuando termines una barra, toca su botón para marcarla como cortada.</div></div>
+  return `<div class="entre" style="margin-top:14px"><span style="font-weight:600">${hechas === total ? "Todas las barras cortadas" : `Llevas <span class="mono" style="color:var(--acento)">${hechas}</span> de <span class="mono">${total}</span> barras`}</span><span class="sub">de ${T.largo_barra_mm} mm</span></div>
+  <div class="progreso"><i style="width:${hechas / total * 100}%"></i></div>${htmlErrores(calcs)}
+  <div class="caja" style="margin:14px 0"><div class="entre" style="margin-bottom:6px"><b>Barras que necesitas</b>${hechas ? `<button class="link" data-a="reiniciar" style="min-height:36px">Desmarcar todo</button>` : ""}</div>
+  ${reps.map(g => `<div class="entre" style="padding:6px 0;border-top:1px solid rgba(62,106,150,.6)"><span><span class="mono">${esc(g.perfil)}</span> <span class="sub">${esc(usos(g))}</span></span><span><span class="mono" style="font-size:20px">${g.barras.length}</span> <span class="sub">(${hechasPerfil(g)} hechas)</span></span></div>`).join("")}</div>
+  <p class="sub">Corta cada barra de izquierda a derecha. Lo rayado es lo que sobra; el disco (${T.disco_mm} mm) ya está descontado. Al terminar una barra, tócala para marcarla.</p>
   ${reps.map(htmlPerfil).join("")}`;
-}
-function usos(g){
-  const n = new Set();
-  for (const b of g.barras) for (const p of b.piezas) n.add(p.nombre.replace(/ (horizontal|vertical)/g, ""));
-  return [...n].join(", ");
 }
 // Las barras que se cortan exactamente igual se enseñan una sola vez.
 function htmlPerfil(g){
-  const iguales = grupos(g);
-  return `<div class="caja larga"><h3>${esc(g.perfil)} · ${esc(usos(g))} — ${g.barras.length} barra${g.barras.length > 1 ? "s" : ""} <span class="prog">(${hechasPerfil(g)} cortada${hechasPerfil(g) === 1 ? "" : "s"})</span></h3>
-  ${g.optimo ? "" : `<div class="aviso">Mejor reparto encontrado; podría existir otro con menos barras</div>`}
-  ${[...iguales].map(([html, {b, n, clave, hechas}]) => `<div class="barra${hechas === n ? " lista" : ""}"><div class="ped"><b>${n === 1 ? "1 barra así:" : n + " barras iguales, cada una así:"}</b><span>Sobra <b>${fmt(b.sobra)} mm</b>${n > 1 ? " en cada una" : ""}</span></div>
-  <div class="dib">${b.piezas.map(x => `<span style="width:${x.medida / T.largo_barra_mm * 100}%">${fmt(x.medida)}</span>`).join("")}</div>
-  <div class="tabla"><table><thead><tr><th class="n">Corta</th><th class="n">Medida</th><th>Ángulos</th><th>Pieza</th><th>Ventana</th></tr></thead><tbody>${html}</tbody></table></div>
-  <div class="hechas">${Array.from({length: n}, (_, i) => `<button class="${i < hechas ? "ok" : ""}" data-a="corte" data-k="${esc(clave)}" data-i="${i}" aria-pressed="${i < hechas}">${i < hechas ? "✓ " : ""}${n === 1 ? "Cortada" : "Barra " + (i + 1)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  const iguales = grupos(g), h = hechasPerfil(g);
+  return `<div class="entre" style="margin:22px 0 0"><h3><span class="mono">${esc(g.perfil)}</span> · ${esc(usos(g))}</h3><span class="sub">${h} de ${g.barras.length} cortadas</span></div>
+  ${g.optimo ? "" : `<p class="aviso">Mejor reparto encontrado; podría existir otro con menos barras</p>`}
+  ${[...iguales].map(([html, {b, n, clave, hechas}]) => `<div class="caja barra${hechas === n ? " lista-hecha" : ""}">
+  <div class="entre"><b>${n === 1 ? "1 barra así" : n + " barras iguales, cada una así"}</b><span class="sub">sobra <span class="mono">${fmt(b.sobra)}</span> mm</span></div>
+  <div class="dib">${b.piezas.map(x => `<i style="width:${x.medida / T.largo_barra_mm * 100}%"></i>`).join("")}</div>
+  <div class="cotas">${b.piezas.map(x => `<span style="width:${x.medida / T.largo_barra_mm * 100}%">${x.medida / T.largo_barra_mm > .09 ? fmt(x.medida) : ""}</span>`).join("")}</div>
+  <div class="cortes">${html}</div>
+  <div class="hechas">${Array.from({length: n}, (_, i) => `<button class="${i < hechas ? "ok" : ""}" data-a="corte" data-k="${esc(clave)}" data-i="${i}" aria-pressed="${i < hechas}">${i < hechas ? CHECK : ""}${n === 1 ? (i < hechas ? "Cortada" : "Marcar cortada") : "Barra " + (i + 1)}</button>`).join("")}</div></div>`).join("")}`;
 }
 function filas(ps){
   const g = new Map();
   for (const p of ps){
-    const k = `<td class="n m">${fmt(p.medida)}</td><td>${ang(p.cortes)}</td><td>${esc(p.nombre)}</td><td>${esc(p.ventana)}</td>`;
+    const k = `<b>${fmt(p.medida)}</b> ${ang(p.cortes)} · ${esc(p.nombre)} · ${esc(p.ventana)}`;
     g.set(k, (g.get(k) || 0) + 1);
   }
-  return [...g].map(([k, n]) => `<tr><td class="n">${n} ud${n > 1 ? "s" : ""}</td>${k}</tr>`).join("");
+  return [...g].map(([k, n]) => `<div>${n} × ${k}</div>`).join("");
 }
 function htmlVidrios(calcs){
-  const vs = vidriosPedido(calcs), sin = calcs.filter(r => !r.error && !r.vidrio);
-  return `<h2>Vidrios</h2>${htmlErrores(calcs)}<div class="caja">${vs.length ? `<div class="tabla"><table><thead><tr><th class="n">Uds</th><th class="n">Ancho</th><th class="n">Alto</th><th>Grosor</th><th>Ventanas</th></tr></thead><tbody>
-  ${vs.map(x => `<tr><td class="n m">${x.uds}</td><td class="n m">${fmt(x.ancho)}</td><td class="n m">${fmt(x.alto)}</td><td>${x.grosor ? esc(x.grosor) + " mm" : "—"}</td><td>${x.ventanas.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
-  ${sin.map(r => `<div class="aviso">${esc(r.v.nombre)} (${r.v.cantidad} uds): vidrio sin dato</div>`).join("")}${!vs.length && !sin.length ? `<span class="nota">Sin vidrios.</span>` : ""}</div>`;
+  const vs = vidriosPedido(calcs), sin = calcs.filter(r => !r.error && !r.vidrio), tot = vs.reduce((s, x) => s + x.uds, 0);
+  return `<div class="entre" style="margin-top:14px"><span style="font-weight:600"><span class="mono">${tot}</span> vidrios</span><span class="sub">ancho × alto en mm</span></div>${htmlErrores(calcs)}
+  <div class="lista">${vs.map((x, i) => `<div class="caja aparece" style="animation-delay:${Math.min(i, 8) * 40}ms;display:flex;justify-content:space-between;align-items:center;gap:12px">
+  <div><div class="mono" style="font-size:22px">${dim(x.ancho, x.alto)}</div><div class="sub">${x.ventanas.map(esc).join(", ")}${x.grosor ? " · " + esc(x.grosor) + " mm" : ""}</div></div>
+  <div style="text-align:right"><div class="mono" style="font-size:24px;color:var(--acento)">${x.uds}</div><div class="sub">uds</div></div></div>`).join("")}</div>
+  ${sin.map(r => `<p class="aviso">${esc(r.v.nombre)} (${uds(r.v.cantidad)}): vidrio sin dato</p>`).join("")}${!vs.length && !sin.length ? `<p class="sub">Sin vidrios.</p>` : ""}`;
+}
+function tabImprimir(calcs){
+  return `<div class="caja" style="margin:14px 0;display:flex;flex-direction:column;gap:10px"><p>Se imprimen solo las hojas de las ventanas (dibujo y piezas). <span class="info" id="info"></span></p>
+  <button class="p grande" data-a="imprimir">Imprimir</button></div>`;
 }
 
 app.addEventListener("submit", e => {
@@ -595,69 +721,95 @@ app.addEventListener("submit", e => {
     for (const k in d) d[k] = d[k].trim();
     if (!d.obra && !d.cliente){ document.getElementById("ep").textContent = "Escribe al menos la calle o el cliente."; return; }
     const p = {id: nuevoId(), ...d, fecha: new Date().toLocaleDateString("es-ES"), ventanas: []};
-    pedidos.push(p); actual = p.id; tab = "ventanas"; guardar(); pintar(); return;
+    pedidos.push(p); actual = p.id; tab = "ventanas"; nuevoPed = false; abierta = null; animar = true; guardar(); pintar(); scrollTo(0, 0); return;
   }
-  const v = {id: editando || nuevoId(), nombre: d.nombre.trim(), config: d.config, ancho: num(d.ancho), alto: num(d.alto), cantidad: num(d.cantidad), junquillo: d.junquillo || "", apertura: d.apertura || "", color: d.color.trim(), tvidrio: d.tvidrio.trim(), esquina: d.esquina.trim(), notas: d.notas.trim()};
+  const v = {id: form.id || nuevoId(), nombre: d.nombre.trim(), config: d.config, ancho: num(d.ancho), alto: num(d.alto), cantidad: num(d.cantidad), junquillo: d.junquillo || "", apertura: d.apertura || "", color: d.color.trim(), tvidrio: d.tvidrio.trim(), esquina: d.esquina.trim(), notas: d.notas.trim()};
   const p = ped(), mal = t => { document.getElementById("ev").textContent = t; };
-  if (!v.nombre) return mal("Falta el nombre.");
-  if (p.ventanas.some(x => x.id !== v.id && x.nombre === v.nombre)) return mal("Ya hay una ventana llamada " + v.nombre + ".");
+  if (!v.nombre) return mal("Falta el nombre (en «Más datos»).");
+  if (p.ventanas.some(x => x.id !== v.id && x.nombre === v.nombre)) return mal("Ya hay una ventana llamada " + v.nombre + ". Cambia el nombre en «Más datos».");
   if (isNaN(v.ancho) || isNaN(v.alto)) return mal("Escribe ancho y alto en mm (sin punto de miles).");
   if (!Number.isInteger(v.cantidad) || v.cantidad < 1 || v.cantidad > 500) return mal("La cantidad debe ser un número entero entre 1 y 500.");
   const r = calcular(v);
   if (r.error) return mal(r.error);
   const i = p.ventanas.findIndex(x => x.id === v.id);
   if (i < 0) p.ventanas.push(v); else p.ventanas[i] = v;
-  editando = null; guardar(); pintar();
+  form = null; abierta = v.id; guardar(); pintar();
+  const el = app.querySelector(`[data-id="${v.id}"].ficha`); if (el) el.scrollIntoView({block: "center"});
+});
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.form && t.form.id === "fv" && (t.name === "ancho" || t.name === "alto")) vistaPrevia();
+  if (t.form && t.form.id === "fv" && t.name === "nombre" && !form.id){ document.getElementById("tf").textContent = "Nueva ventana · " + t.value; document.getElementById("bf").textContent = "Añadir " + t.value; }
+});
+app.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.name === "ancho"){ e.preventDefault(); e.target.form.alto.focus(); }
+  if (e.key === "Escape" && form){ form = null; pintar(); }
 });
 app.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "fc"){
     if (t.files[0]) t.files[0].text().then(cargarCopia, () => aviso("No se ha podido leer el archivo.", true));
-    t.value = "";
-    return;
+    t.value = ""; return;
   }
   if (t.dataset.ped){ ped()[t.dataset.ped] = t.value.trim(); guardar();
-    app.querySelector("h1").textContent = titulo(ped()); const p = ped();
-    app.querySelector(".cab").innerHTML = cabecera(p); }
-  if (t.name === "sistema") t.form.config.innerHTML = opcConfig(SISTEMAS[t.value]);
-  if (t.name === "sistema" || t.name === "config") cambiaConfig();
+    app.querySelector("h1").textContent = titulo(ped()); app.querySelector(".cab").innerHTML = cabecera(ped()); }
+  if (t.name === "sistema"){
+    const s = SISTEMAS[t.value], f = t.form;
+    f.config.value = s.configuraciones[0].id;
+    document.getElementById("tipos").innerHTML = tipos(s, f.config.value);
+    cambiaConfig(); vistaPrevia();
+  }
 });
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
-  const {a, id} = b.dataset;
+  const {a, id} = b.dataset, y = scrollY;
   if (a === "imprimir") return window.print();
   if (a === "copia") return guardarCopia();
+  if (a === "cargar") return document.getElementById("fc").click();
   if (a === "compartir"){ const p = pedidos.find(x => x.id === id); return guardarCopia([p], "pedido " + titulo(p)); }
+  if (a === "tipo"){
+    const f = document.getElementById("fv"); f.config.value = id;
+    document.getElementById("tipos").innerHTML = tipos(buscar(id).s, id);
+    cambiaConfig(); vistaPrevia(); return;
+  }
+  if (a === "mas" || a === "menos"){
+    const c = document.getElementById("fv").cantidad, n = Number(c.value) || 1;
+    c.value = Math.min(500, Math.max(1, n + (a === "mas" ? 1 : -1))); return;
+  }
   if (a === "corte"){
     const p = ped(), k = b.dataset.k, i = Number(b.dataset.i), hechas = (p.cortadas || {})[k] || 0;
     p.cortadas = p.cortadas || {};
     p.cortadas[k] = i < hechas ? i : i + 1;
     if (!p.cortadas[k]) delete p.cortadas[k];
-    guardar(); const y = scrollY; pintar(); scrollTo(0, y); return;
+    guardar(); pintar(); scrollTo(0, y); return;
   }
   if (a === "reiniciar"){
     if (!confirm("¿Desmarcar todas las barras cortadas de este pedido?")) return;
-    delete ped().cortadas; guardar(); const y = scrollY; pintar(); scrollTo(0, y); return;
+    delete ped().cortadas; guardar(); pintar(); scrollTo(0, y); return;
   }
-  if (a === "cargar") return document.getElementById("fc").click();
-  if (a === "abrir"){ actual = id; tab = "ventanas"; editando = null; }
-  if (a === "lista"){ actual = null; editando = null; }
-  if (a === "tab") tab = id;
-  if (a === "editar") editando = id;
-  if (a === "cancelar") editando = null;
+  if (a === "nuevoPedido"){ nuevoPed = true; pintar(); document.querySelector("#fp input").focus(); return; }
+  if (a === "cancelarPedido"){ nuevoPed = false; pintar(); return; }
+  if (a === "abrir"){ actual = id; tab = "ventanas"; abierta = null; form = null; }
+  if (a === "lista"){ actual = null; form = null; nuevoPed = false; }
+  if (a === "tab"){ tab = id; abierta = null; }
+  if (a === "ficha"){ abierta = abierta === id ? null : id; pintar(); scrollTo(0, y); return; }
+  if (a === "nueva"){ form = {}; pintar(); return; }
+  if (a === "editar"){ form = {id}; pintar(); return; }
+  if (a === "duplicar"){
+    const v = ped().ventanas.find(x => x.id === id);
+    form = {base: {...v, id: undefined, nombre: siguienteNombre(ped())}}; pintar(); return;
+  }
+  if (a === "cerrar"){ form = null; pintar(); scrollTo(0, y); return; }
   if (a === "borrarPedido"){
     if (!confirm("¿Borrar este pedido? No se puede recuperar.")) return;
-    pedidos = pedidos.filter(p => p.id !== id); guardar();
+    pedidos = pedidos.filter(p => p.id !== id); guardar(); pintar(); scrollTo(0, y); return;
   }
   if (a === "borrar"){
     if (!confirm("¿Borrar esta ventana?")) return;
     ped().ventanas = ped().ventanas.filter(v => v.id !== id);
-    if (editando === id) editando = null;
-    guardar();
+    abierta = null; guardar(); pintar(); scrollTo(0, y); return;
   }
-  pintar();
-  if (a === "editar") document.getElementById("fv").scrollIntoView();
-  if (a === "abrir" || a === "lista" || a === "tab") scrollTo(0, 0);
+  animar = true; pintar(); scrollTo(0, 0);
 });
 pintar();
 // Como app (GitHub Pages): se guarda en el dispositivo y funciona sin conexión.
