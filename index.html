@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medidas y Cortes para Aluminio</title>
+<meta name="theme-color" content="#11161d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Medidas y Cortes para Aluminio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<style>
+/* El oscuro es solo de pantalla: el papel y su vista previa van en claro. */
+:root{color-scheme:light;--azul:#0b4f8a;--boton:#0b4f8a;--gris:#5b6672;--linea:#c9d1d9;--fondo:#fff;--caja:#fff;--campo:#fff;--texto:#17202a;--medida:#17202a;--pieza:#bcd7ee;--ptexto:#17202a;--raya:#d5dbe1;--aviso:#8a4b00;--rojo:#b3261e}
+@media screen{:root{color-scheme:dark;--azul:#8cc4ff;--boton:#1f6fc4;--gris:#a3b1c0;--linea:#3a4756;--fondo:#11161d;--caja:#1b232d;--campo:#11161d;--texto:#edf2f7;--medida:#8cc4ff;--pieza:#2566a8;--ptexto:#fff;--raya:#39444f;--aviso:#ffc069;--rojo:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fondo)}
+main{max-width:1060px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+@media screen{main{padding-top:max(20px,env(safe-area-inset-top))}}
+h1{font-size:28px;margin:0 0 14px}h2{font-size:23px;margin:26px 0 10px}h3{font-size:19px;margin:0 0 6px}
+button{font:inherit;font-weight:600;min-height:52px;padding:10px 22px;border-radius:10px;border:2px solid var(--azul);background:transparent;color:var(--azul);cursor:pointer}
+button.p{background:var(--boton);border-color:var(--boton);color:#fff}
+button:hover{filter:brightness(1.15)}
+button.x{border-color:var(--rojo);color:var(--rojo)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:12px;padding:18px;margin:0 0 16px}
+label{display:block;flex:1 1 170px;font-weight:600;font-size:15px}
+label.ancha{flex-basis:320px}
+input,select{display:block;width:100%;font:inherit;min-height:52px;padding:8px 12px;margin-top:4px;border:2px solid var(--linea);border-radius:10px;background:var(--campo);color:inherit}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:14px;color:var(--gris)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tabla{overflow-x:auto}
+.m,.dib + .tabla b{font-weight:700;color:var(--medida)}
+.aviso{color:var(--aviso);font-size:14px}.error{color:var(--rojo);font-weight:600}.nota{color:var(--gris);font-size:14px}
+.tabs{margin:0 0 16px}
+.grande{color:var(--medida);font-size:22px;font-weight:700}
+.barra{margin:0;padding:14px 0 6px;border-top:2px solid var(--linea);break-inside:avoid}
+.dib{display:flex;height:38px;border:1px solid var(--gris);background:repeating-linear-gradient(45deg,var(--caja) 0 5px,var(--raya) 5px 9px);margin:3px 0}
+.dib span{color:var(--ptexto);background:var(--pieza);border-right:2px solid var(--caja);font-size:13px;font-weight:600;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0}
+.marca{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gris);margin:0 0 4px}
+.hechas{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.hechas button{min-width:120px}
+button.ok{background:#1e7a46;border-color:#1e7a46;color:#fff}
+.prog{font-weight:700;color:var(--medida)}
+.barra.lista .dib,.barra.lista .tabla{opacity:.45}
+.ped{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* Papel: solo las hojas de las ventanas. Medidas en mm/pt para que la vista
+   en pantalla sea igual que lo impreso y se pueda medir si cabe en 1 hoja. */
+.papel{display:none;--k:1;--cols:2;color-scheme:light;--azul:#0b4f8a;--gris:#5b6672;--linea:#c9d1d9;--caja:#fff;--texto:#17202a;--medida:#17202a;--aviso:#8a4b00;--rojo:#b3261e;background:#fff;color:#17202a;font-size:calc(11pt*var(--k));line-height:1.3}
+.vista{overflow-x:auto}
+.vista h1,.vista .tabs,.vista .sec{display:none}
+.vista .papel{display:block;width:210mm;min-height:297mm;padding:12mm;margin:0 auto 20px;box-shadow:0 2px 16px rgba(0,0,0,.6)}
+.info{font-weight:600;color:var(--azul)}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:1.5pt solid #17202a;padding-bottom:1.5mm;margin-bottom:4mm}
+.cab b{font-size:15pt}.cab .nota{font-size:10pt}
+.hojas{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4mm 5mm}
+.hoja{break-inside:avoid;border:.75pt solid #c9d1d9;border-radius:2mm;padding:2.5mm;min-width:0}
+.hoja p{margin:0 0 1.5mm}
+.hoja svg{display:block;width:100%;max-width:var(--dib,75mm);margin:0 auto}
+.lado .hoja,.c2:not(.lado) .hoja.cor{display:grid;grid-template-columns:38% minmax(0,1fr);gap:2.5mm;align-items:center}
+.c2:not(.lado) .hoja.cor{grid-column:1/-1;grid-template-columns:1fr 1fr}
+.lado .hoja svg{max-width:none}
+.lis{text-transform:uppercase;display:grid;grid-template-columns:minmax(min-content,1fr) auto auto calc(4mm*var(--k));gap:1mm 2mm;align-items:center;font-variant-numeric:tabular-nums;margin-top:1mm}
+.lis span{white-space:nowrap}.lis span:nth-child(4n+1){white-space:normal}
+.lis b{font-size:calc(13pt*var(--k));text-align:right}.lis i{width:calc(4mm*var(--k));height:calc(4mm*var(--k));border:1pt solid #17202a}
+.papel .nota,.papel .aviso{font-size:calc(8.5pt*var(--k))}.papel .error{font-size:calc(10pt*var(--k))}
+@page{size:A4;margin:12mm}
+@media print{
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{max-width:none;padding:0}
+ .vista > :not(.papel){display:none!important}
+ .vista .papel{width:auto;min-height:0;padding:0;margin:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="catalogo" type="application/json">{"taller":{"largo_barra_mm":6500,"disco_mm":4,"despunte_mm":0,"retal_minimo_mm":0,"nota":"No se guardan retales: todo sobrante es desperdicio","descuento_marco_mm":8,"redondeo":"ninguno (se dejan los ,5)"},"leyenda_cortes":"L y H = medida de corte del MARCO (medida de la obra - 8 mm). Todas las formulas se aplican sobre esa medida. Cortes: [45,45] inglete, [90,90] recto, [45,90] un extremo de cada.","vidrio":{"estado":"definido por configuracion","nota":"Formulas sobre L y H del marco. Si una configuracion no tiene 'vidrio', aun no se conoce."},"sistemas":[{"sistema":"Alba Pros 70 RPT","tipo":"corredera","configuraciones":[{"id":"70rpt_2h","nombre":"Corredera dos hojas","piezas":[{"perfil":"RT865","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT865","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":4,"formula":"L/2-22","cortes":[45,45],"nota":"Regla del taller; el catalogo dice L/2+7"},{"perfil":"RT861","nombre":"Hoja vertical","uds":4,"formula":"H-54","cortes":[45,45]},{"perfil":"65896","nombre":"Perfil de cruce","uds":2,"formula":"H-124","cortes":[90,90]}],"vidrio":{"ancho":"L/2-84.5","alto":"H-174","uds":2,"explicacion":"ancho = clasica - 62.5 ; alto = hoja vertical - 120"},"origen":"taller (comprobado con pedido N4128)"},{"id":"70rpt_3h_2c","nombre":"Corredera tres hojas dos cruces","piezas":[{"perfil":"RT865","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT865","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":6,"formula":"L/3+28","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja vertical","uds":6,"formula":"H-54","cortes":[45,45]},{"perfil":"65896","nombre":"Perfil de cruce","uds":4,"formula":"H-124","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"},{"id":"70rpt_3h_3carriles","nombre":"Corredera tres hojas tres carriles","piezas":[{"perfil":"RT863","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT863","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":6,"formula":"L/3+28","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja vertical","uds":6,"formula":"H-54","cortes":[45,45]},{"perfil":"65896","nombre":"Perfil de cruce","uds":4,"formula":"H-124","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"},{"id":"70rpt_3h_2c_panoramicos","nombre":"Corredera tres hojas dos cruces panoramicos","piezas":[{"perfil":"RT865","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT865","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":4,"formula":"L/3+5","cortes":[45,90]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":2,"formula":"L/3-50","cortes":[90,90]},{"perfil":"RT861","nombre":"Hoja vertical","uds":2,"formula":"H-54","cortes":[45,45]},{"perfil":"65895","nombre":"Perfil de cruce","uds":4,"formula":"H-54","cortes":[90,90]},{"perfil":"46293","nombre":"Perfil de cruce (PVC)","uds":4,"formula":"H-54","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"},{"id":"70rpt_3h_1c_panoramico","nombre":"Corredera tres hojas un cruce panoramico","piezas":[{"perfil":"RT865","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT865","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":4,"formula":"L/3-36","cortes":[45,90]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":2,"formula":"L/3+19.5","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja vertical","uds":4,"formula":"H-54","cortes":[45,45]},{"perfil":"65895","nombre":"Perfil de cruce","uds":2,"formula":"H-54","cortes":[90,90]},{"perfil":"46293","nombre":"Perfil de cruce (PVC)","uds":2,"formula":"H-54","cortes":[90,90]},{"perfil":"65845","nombre":"Perfil de 4 hojas","uds":1,"formula":"H-107","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"},{"id":"70rpt_3h_3carriles_panoramico","nombre":"Corredera tres hojas tres carriles cruce panoramico","piezas":[{"perfil":"RT863","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT863","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":4,"formula":"L/3+5","cortes":[45,90]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":2,"formula":"L/3-50","cortes":[90,90]},{"perfil":"RT861","nombre":"Hoja vertical","uds":2,"formula":"H-54","cortes":[45,45]},{"perfil":"65895","nombre":"Perfil de cruce","uds":4,"formula":"H-54","cortes":[90,90]},{"perfil":"46293","nombre":"Perfil de cruce (PVC)","uds":4,"formula":"H-54","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"},{"id":"70rpt_4h_panoramico","nombre":"Corredera cuatro hojas cruce panoramico","piezas":[{"perfil":"RT865","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT865","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT861","nombre":"Hoja horizontal","uds":8,"formula":"L/4-12","cortes":[45,90]},{"perfil":"RT861","nombre":"Hoja vertical","uds":4,"formula":"H-54","cortes":[45,45]},{"perfil":"65895","nombre":"Perfil de cruce","uds":4,"formula":"H-124","cortes":[90,90]},{"perfil":"46293","nombre":"Perfil de cruce (PVC)","uds":4,"formula":"H-124","cortes":[90,90]},{"perfil":"65845","nombre":"Perfil de cuatro hojas","uds":1,"formula":"H-107","cortes":[90,90]}],"origen":"catalogo (sin comprobar en taller)"}]},{"sistema":"Alba 65 RPT Canal 16","tipo":"practicable","configuraciones":[{"id":"65rpt_1h","nombre":"Ventana de una hoja","origen":"taller (comprobado con T7)","piezas":[{"perfil":"RT650","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT650","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT671","nombre":"Hoja horizontal","uds":2,"formula":"L-51","cortes":[45,45]},{"perfil":"RT671","nombre":"Hoja vertical","uds":2,"formula":"H-51","cortes":[45,45]},{"perfil":"junquillo","nombre":"Junquillo horizontal","uds":2,"formula":"L-157","cortes":[90,90],"nota":"Del catalogo; si da mal se rectifica"},{"perfil":"junquillo","nombre":"Junquillo vertical","uds":2,"formula":"H-201","cortes":[90,90],"nota":"Del catalogo; si da mal se rectifica"}],"vidrio":{"ancho":"L-160","alto":"H-160","uds":1,"explicacion":"hoja - 109 en ancho y alto"}},{"id":"65rpt_2h","nombre":"Ventana de dos hojas","origen":"taller (comprobado con T4)","piezas":[{"perfil":"RT650","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"RT650","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"RT671","nombre":"Hoja horizontal","uds":4,"formula":"L/2-28","cortes":[45,45]},{"perfil":"RT671","nombre":"Hoja vertical","uds":4,"formula":"H-51","cortes":[45,45]},{"perfil":"RT674","nombre":"Inversor","uds":1,"formula":"H-122","cortes":[90,90]},{"perfil":"junquillo","nombre":"Junquillo horizontal","uds":4,"formula":"L/2-180","cortes":[90,90],"nota":"Del catalogo; si da mal se rectifica"},{"perfil":"junquillo","nombre":"Junquillo vertical","uds":4,"formula":"H-157","cortes":[90,90],"nota":"Del catalogo; si da mal se rectifica"}],"vidrio":{"ancho":"L/2-137","alto":"H-160","uds":2,"explicacion":"hoja - 109 en ancho y alto"}}],"junquillos_por_grosor_vidrio_mm":{"24":["59850","64555"],"29":["59849","64554"],"34":["58948","64553","64053"],"39":["58949","64552","64052"],"44":["59848","64556","64247"],"49":["59847","64557","64248"],"55":["60895"]}},{"sistema":"Corredera fria (serie sin identificar)","tipo":"corredera","activo":false,"nota":"Desactivada hasta saber la serie. Reglas sacadas del pedido de 525x705.","configuraciones":[{"id":"fria_2h","nombre":"Corredera dos hojas","origen":"taller","piezas":[{"perfil":"?","nombre":"Marco horizontal","uds":2,"formula":"L","cortes":[45,45]},{"perfil":"?","nombre":"Marco vertical","uds":2,"formula":"H","cortes":[45,45]},{"perfil":"?","nombre":"Hoja horizontal","uds":4,"formula":"L/2-23","cortes":[45,45]},{"perfil":"?","nombre":"Hoja vertical","uds":4,"formula":"H-54","cortes":[45,45]}],"vidrio":{"ancho":"L/2-83.5","alto":"H-169","uds":2,"explicacion":"ancho = clasica - 60.5 ; alto = hoja vertical - 115"}}]}]}</script>
+<script id="logica">
+"use strict";
+const CAT = JSON.parse(document.getElementById("catalogo").textContent);
+const T = CAT.taller, EPS = 1e-6;
+const SIN_COMPROBAR = "catalogo (sin comprobar en taller)";
+const SISTEMAS = CAT.sistemas.filter(s => s.activo !== false);
+function buscar(id){
+  for (const s of SISTEMAS) for (const c of s.configuraciones) if (c.id === id) return {s, c};
+  return null;
+}
+// Calcula fórmulas con números, L, H, + - * / y paréntesis. Nada más.
+function formula(txt, L, H){
+  const t = txt.replace(/\s+/g, "");
+  let i = 0;
+  const mal = () => { throw new Error("Fórmula no válida: " + txt); };
+  function factor(){
+    if (t[i] === "-"){ i++; return -factor(); }
+    if (t[i] === "("){ i++; const v = suma(); if (t[i++] !== ")") mal(); return v; }
+    if (t[i] === "L"){ i++; return L; }
+    if (t[i] === "H"){ i++; return H; }
+    const m = /^\d+(\.\d+)?/.exec(t.slice(i));
+    if (!m) mal();
+    i += m[0].length;
+    return Number(m[0]);
+  }
+  function prod(){
+    let v = factor();
+    while (t[i] === "*" || t[i] === "/") v = t[i++] === "*" ? v * factor() : v / factor();
+    return v;
+  }
+  function suma(){
+    let v = prod();
+    while (t[i] === "+" || t[i] === "-") v = t[i++] === "+" ? v + prod() : v - prod();
+    return v;
+  }
+  const r = suma();
+  if (i < t.length || !isFinite(r)) mal();
+  return r;
+}
+// Solo para mostrar: el cálculo usa siempre el valor exacto.
+function fmt(n){ return String(Math.round(n * 100) / 100).replace(".", ","); }
+function num(s){
+  s = String(s).trim().replace(",", ".");
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+function calcular(v){
+  const b = buscar(v.config);
+  if (!b) return {v, error: "Esta configuración ya no está en el catálogo."};
+  const L = v.ancho - T.descuento_marco_mm, H = v.alto - T.descuento_marco_mm;
+  const r = {v, s: b.s, c: b.c, L, H, piezas: [], vidrio: null};
+  try {
+    for (const p of b.c.piezas){
+      let perfil = p.perfil;
+      if (perfil === "junquillo" && v.junquillo && b.s.junquillos_por_grosor_vidrio_mm){
+        const [g, ref] = v.junquillo.split("|");
+        const refs = b.s.junquillos_por_grosor_vidrio_mm[g];
+        if (!refs || (ref && !refs.includes(ref))) throw new Error("El junquillo elegido ya no está en el catálogo.");
+        perfil = ref ? ref + " (junquillo, vidrio " + g + " mm)" : "junquillo para vidrio " + g + " mm";
+      }
+      const medida = formula(p.formula, L, H);
+      if (medida <= 0) throw new Error("Medida de obra demasiado pequeña: " + p.nombre + " sale " + fmt(medida) + " mm.");
+      if (medida > T.largo_barra_mm + EPS) throw new Error(p.nombre + " mide " + fmt(medida) + " mm y no cabe en una barra de " + T.largo_barra_mm + " mm.");
+      r.piezas.push({perfil, nombre: p.nombre, uds: p.uds, medida, cortes: p.cortes, nota: p.nota});
+    }
+    if (b.c.vidrio){
+      const g = b.c.vidrio;
+      r.vidrio = {ancho: formula(g.ancho, L, H), alto: formula(g.alto, L, H), uds: g.uds};
+      if (r.vidrio.ancho <= 0 || r.vidrio.alto <= 0) throw new Error("Medida de obra demasiado pequeña: el vidrio sale negativo.");
+    }
+  } catch (e){ r.error = e.message; }
+  return r;
+}
+// Reparto en barras. n piezas gastan n-1 discos entre ellas; el último corte
+// puede caer justo al final de la barra: suma(medida + disco) <= barra + disco.
+function repartir(medidas, limiteMs){
+  const disco = T.disco_mm, cap = T.largo_barra_mm + disco;
+  const mapa = new Map();
+  for (const m of medidas){
+    const k = Math.round(m * 1e4);
+    if (!mapa.has(k)) mapa.set(k, {m, n: 0});
+    mapa.get(k).n++;
+  }
+  const tipos = [...mapa.values()].sort((a, b) => b.m - a.m);
+  const w = tipos.map(t => t.m + disco);
+  const ini = tipos.map(t => t.n);
+  function minimo(c){ // cota inferior: por longitud y por piezas grandes (L2)
+    let total = 0; for (let i = 0; i < w.length; i++) total += w[i] * c[i];
+    let mejor = Math.ceil((total - EPS) / cap);
+    for (let a = -1; a < w.length; a++){
+      const al = a < 0 ? 0 : w[a];
+      if (al > cap / 2 + EPS) continue;
+      if (a >= 0 && !c[a]) continue;
+      let n1 = 0, n2 = 0, s2 = 0, s3 = 0;
+      for (let i = 0; i < w.length; i++){
+        if (w[i] > cap - al + EPS) n1 += c[i];
+        else if (w[i] > cap / 2 + EPS){ n2 += c[i]; s2 += w[i] * c[i]; }
+        else if (w[i] >= al - EPS) s3 += w[i] * c[i];
+      }
+      mejor = Math.max(mejor, n1 + n2 + Math.max(0, Math.ceil((s3 - (n2 * cap - s2) - EPS) / cap)));
+    }
+    return mejor;
+  }
+  function voraz(){ // mejor ajuste decreciente
+    const bs = [];
+    tipos.forEach((t, i) => { for (let k = 0; k < t.n; k++){
+      let mej = null;
+      for (const b of bs) if (b.lib + EPS >= w[i] && (!mej || b.lib < mej.lib)) mej = b;
+      if (!mej){ mej = {lib: cap, p: ini.map(() => 0)}; bs.push(mej); }
+      mej.lib -= w[i]; mej.p[i]++;
+    }});
+    return bs.map(b => b.p);
+  }
+  let mejor = voraz();
+  const lb = minimo(ini), fin = Date.now() + (limiteMs || 800);
+  let cortado = false;
+  const MAXPAT = 4000;
+  // Formas de llenar una barra que contienen la pieza más larga pendiente.
+  function patrones(c, f){
+    const res = [], p = c.map(() => 0);
+    p[f] = 1;
+    let pasos = 0;
+    (function rec(i, lib){
+      if (res.length >= MAXPAT || ++pasos > 60000){ cortado = true; return; }
+      while (i < w.length && (c[i] - p[i] <= 0 || w[i] > lib + EPS)) i++;
+      if (i >= w.length){
+        for (let j = 0; j < w.length; j++) if (c[j] > p[j] && w[j] <= lib + EPS) return; // no está llena
+        res.push({p: p.slice(), lib}); return;
+      }
+      const base = p[i], mx = Math.min(c[i] - base, Math.floor((lib + EPS) / w[i]));
+      for (let q = mx; q >= 0; q--){ p[i] = base + q; rec(i + 1, lib - q * w[i]); }
+      p[i] = base;
+    })(f, cap - w[f]);
+    return res.sort((a, b) => a.lib - b.lib);
+  }
+  let sol = [], malos;
+  function cabe(c, k){
+    const f = c.findIndex(x => x > 0);
+    if (f < 0) return true;
+    if (Date.now() > fin){ cortado = true; return false; }
+    if (minimo(c) > k) return false;
+    const clave = c.join() + "|" + k;
+    if (malos.has(clave)) return false;
+    for (const {p} of patrones(c, f)){
+      sol.push(p);
+      if (cabe(c.map((x, i) => x - p[i]), k - 1)) return true;
+      sol.pop();
+      if (Date.now() > fin){ cortado = true; return false; }
+    }
+    malos.add(clave);
+    return false;
+  }
+  while (mejor.length > lb){
+    sol = []; malos = new Set();
+    if (!cabe(ini.slice(), mejor.length - 1)) break;
+    mejor = sol.slice();
+  }
+  const optimo = mejor.length === lb || !cortado;
+  const barras = mejor.map(p => {
+    const ms = [];
+    p.forEach((n, i) => { for (let k = 0; k < n; k++) ms.push(tipos[i].m); });
+    const suma = ms.reduce((a, b) => a + b, 0);
+    return {medidas: ms, sobra: Math.max(0, T.largo_barra_mm - suma - ms.length * disco)};
+  }).sort((a, b) => a.sobra - b.sobra);
+  return {barras, optimo};
+}
+function repartoPedido(calcs){
+  const g = new Map();
+  for (const r of calcs) if (!r.error) for (const p of r.piezas){
+    if (!g.has(p.perfil)) g.set(p.perfil, []);
+    for (let k = 0; k < p.uds * r.v.cantidad; k++)
+      g.get(p.perfil).push({medida: p.medida, nombre: p.nombre, cortes: p.cortes, ventana: r.v.nombre});
+  }
+  return [...g.entries()].map(([perfil, piezas]) => {
+    const rep = repartir(piezas.map(p => p.medida));
+    const pend = new Map();
+    for (const p of piezas){
+      const k = Math.round(p.medida * 1e4);
+      if (!pend.has(k)) pend.set(k, []);
+      pend.get(k).push(p);
+    }
+    for (const b of rep.barras) b.piezas = b.medidas.map(m => pend.get(Math.round(m * 1e4)).shift());
+    return {perfil, n: piezas.length, ...rep};
+  });
+}
+function vidriosPedido(calcs){
+  const g = new Map();
+  for (const r of calcs) if (!r.error && r.vidrio){
+    const gr = r.v.junquillo ? r.v.junquillo.split("|")[0] : "";
+    const k = [Math.round(r.vidrio.ancho * 1e4), Math.round(r.vidrio.alto * 1e4), gr].join();
+    if (!g.has(k)) g.set(k, {...r.vidrio, uds: 0, grosor: gr, ventanas: []});
+    const x = g.get(k);
+    x.uds += r.vidrio.uds * r.v.cantidad;
+    x.ventanas.push(r.v.nombre);
+  }
+  return [...g.values()];
+}
+</script>
+<script>
+"use strict";
+const CLAVE = "cortes.pedidos.v1", app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const ang = c => c.map(x => x + "°").join(" / ");
+let pedidos = [], actual = null, tab = "ventanas", editando = null, fallo = "";
+try { pedidos = JSON.parse(localStorage.getItem(CLAVE)) || []; }
+catch (e){ fallo = "No se han podido leer los pedidos guardados."; }
+function guardar(){
+  try { localStorage.setItem(CLAVE, JSON.stringify(pedidos)); return true; }
+  catch (e){ alert("ATENCIÓN: el navegador no ha podido guardar el pedido."); return false; }
+}
+// Comparte (AirDrop, Mensajes…) si el dispositivo sabe; si no, descarga el archivo.
+async function guardarCopia(lista, nombre){
+  lista = lista || pedidos;
+  if (!lista.length){ aviso("No hay pedidos que guardar."); return; }
+  const d = new Date(), dos = n => String(n).padStart(2, "0");
+  const fichero = `${nombre || "pedidos"}-${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}.json`.replace(/[^\w.\- ]+/g, "_");
+  const datos = JSON.stringify({app: "cortes", version: 1, pedidos: lista}, null, 1);
+  try {
+    const f = new File([datos], fichero, {type: "application/json"});
+    if (navigator.canShare && navigator.canShare({files: [f]})){
+      await navigator.share({files: [f], title: fichero});
+      aviso("Copia enviada. En el otro aparato: «Cargar copia» y elige el archivo.");
+      return;
+    }
+  } catch (e){ if (e.name === "AbortError") return; }
+  const url = URL.createObjectURL(new Blob([datos], {type: "application/json"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fichero;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  aviso("Copia creada: búscala en Descargas (" + a.download + ").");
+}
+function aviso(t, mal){ const m = document.getElementById("mc"); if (m){ m.textContent = t; m.className = mal ? "error" : ""; } }
+// Comprueba y limpia lo que viene del archivo antes de aceptarlo.
+function leerCopia(txt){
+  const d = JSON.parse(txt), malo = () => { throw new Error("formato"); };
+  if (!d || d.app !== "cortes" || d.version !== 1 || !Array.isArray(d.pedidos)) malo();
+  const id = x => typeof x === "string" && /^[a-z0-9]+$/i.test(x) ? x : malo();
+  const t = x => x === undefined || x === null ? "" : typeof x === "string" ? x : malo();
+  const n = x => typeof x === "number" && isFinite(x) && x > 0 ? x : malo();
+  return d.pedidos.map(p => {
+    if (!p || !Array.isArray(p.ventanas)) malo();
+    const o = {id: id(p.id), obra: t(p.obra), cliente: t(p.cliente), fecha: t(p.fecha), ventanas: p.ventanas.map(v => {
+      if (!Number.isInteger(v.cantidad) || v.cantidad < 1 || v.cantidad > 500) malo();
+      const w = {id: id(v.id), ancho: n(v.ancho), alto: n(v.alto), cantidad: v.cantidad};
+      for (const k of ["nombre", "config", "junquillo", "apertura", "color", "tvidrio", "esquina", "notas"]) w[k] = t(v[k]);
+      return w;
+    })};
+    if (p.numero) o.numero = t(p.numero);
+    if (p.cortadas !== undefined){
+      if (!p.cortadas || typeof p.cortadas !== "object" || Array.isArray(p.cortadas)) malo();
+      o.cortadas = {};
+      for (const [k, n] of Object.entries(p.cortadas)){ if (!Number.isInteger(n) || n < 0 || n > 10000) malo(); if (n) o.cortadas[k] = n; }
+    }
+    return o;
+  });
+}
+function cargarCopia(txt){
+  let nuevos;
+  try { nuevos = leerCopia(txt); }
+  catch (e){ aviso("Ese archivo no es una copia válida. No se ha cambiado nada.", true); return; }
+  const antes = pedidos, orden = x => JSON.stringify(leerCopia(JSON.stringify({app: "cortes", version: 1, pedidos: [x]})));
+  let an = 0, cam = 0, ig = 0;
+  pedidos = pedidos.slice();
+  for (const p of nuevos){
+    const i = pedidos.findIndex(x => x.id === p.id);
+    if (i < 0){ pedidos.push(p); an++; }
+    else if (orden(pedidos[i]) !== orden(p) && confirm("El pedido «" + titulo(pedidos[i]) + "» ya está aquí y es distinto al de la copia.\n\n¿Cambiarlo por el de la copia?")){ pedidos[i] = p; cam++; }
+    else ig++;
+  }
+  if (!guardar()){ pedidos = antes; aviso("No se ha podido guardar. No se ha cambiado nada.", true); return; }
+  pintar();
+  aviso(`Copia cargada: ${an} añadidos, ${cam} cambiados, ${ig} se quedan como estaban.`);
+}
+const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const ped = () => pedidos.find(p => p.id === actual);
+
+function pintar(){
+  const p = ped();
+  app.className = p && tab === "imprimir" ? "vista" : "";
+  app.innerHTML = p ? pantallaPedido(p) : pantallaLista();
+  if (p && document.getElementById("fv")) cambiaConfig();
+  if (p && tab === "imprimir") ajustar();
+}
+// Al imprimir (botón o Cmd+P) desde cualquier pestaña sale solo el papel.
+addEventListener("beforeprint", () => { if (ped()){ app.classList.add("vista"); ajustar(); } });
+addEventListener("afterprint", () => { if (tab !== "imprimir") app.classList.remove("vista"); });
+function pantallaLista(){
+  return `<p class="marca">Medidas y Cortes para Aluminio</p><h1>Pedidos</h1>${fallo ? `<p class="error">${fallo}</p>` : ""}
+  <form class="caja" id="fp"><h3>Nuevo pedido</h3><div class="fila">
+  <label>Calle<input name="obra"></label><label>Cliente<input name="cliente"></label>
+  <button class="p">Crear pedido</button></div><p class="error" id="ep"></p></form>` +
+  (pedidos.length ? pedidos.slice().reverse().map(p => `<div class="caja ped"><div><h3>${esc(titulo(p))}</h3>
+  <span class="nota">${esc(p.cliente)}${p.cliente ? " · " : ""}${esc(p.fecha)} · ${p.ventanas.length} líneas de ventana</span></div>
+  <div class="fila"><button class="p" data-a="abrir" data-id="${p.id}">Abrir</button><button data-a="compartir" data-id="${p.id}">Compartir</button><button class="x" data-a="borrarPedido" data-id="${p.id}">Borrar</button></div></div>`).join("")
+  : `<p class="nota">Todavía no hay pedidos. Crea el primero arriba.</p>`) +
+  `<div class="caja"><h3>Copia de los pedidos</h3><p class="nota">Para pasarlos al iPhone o a otro ordenador, o tenerlos guardados por si acaso. En el iPhone y el Mac se abre el menú de compartir (AirDrop, Mensajes…). Para recibirlos, pulsa «Cargar copia» y elige el archivo. Al cargar una copia no se borra ningún pedido.</p>
+  <div class="fila"><button data-a="copia">Guardar copia</button><button data-a="cargar">Cargar copia</button></div>
+  <input type="file" id="fc" accept=".json,application/json" hidden style="display:none"><p id="mc" role="status"></p></div>`;
+}
+const titulo = p => p.obra || p.cliente || p.numero || "Pedido";
+function pantallaPedido(p){
+  const calcs = p.ventanas.map(calcular);
+  const todo = tab === "imprimir";
+  const B = (id, t) => `<button class="${tab === id ? "p" : ""}" data-a="tab" data-id="${id}">${t}</button>`;
+  // El papel se pinta siempre (oculto): al imprimir solo salen las ventanas.
+  return `<div class="fila noimp" style="margin-bottom:16px"><button data-a="lista">← Pedidos</button>
+  ${todo ? `<button data-a="tab" data-id="ventanas">← Volver al pedido</button>` : ""}<button class="p" data-a="imprimir">Imprimir</button><button data-a="compartir" data-id="${p.id}">Compartir</button>${todo ? `<span class="info" id="info"></span>` : ""}</div>
+  <h1>${esc(titulo(p))}</h1>
+  <div class="papel"><div class="cab">${cabecera(p)}</div>${calcs.length ? `<div class="hojas">${calcs.map(hojaVentana).join("")}</div>` : `<p class="nota">Sin ventanas.</p>`}</div>
+  <div class="fila tabs">${B("ventanas", "Ventanas")}${B("barras", "Barras")}${B("vidrios", "Vidrios")}${B("imprimir", "Vista para imprimir")}</div>
+  <section class="sec" ${ver("ventanas")}>${datosPedido(p)}${formVentana(p)}<div class="ed"><h2>Ventanas</h2>${calcs.map(htmlVentana).join("") || `<p class="nota">Añade la primera ventana.</p>`}</div></section>
+  <section class="sec" ${ver("barras")}>${htmlBarras(calcs)}</section>
+  <section class="sec" ${ver("vidrios")}>${htmlVidrios(calcs)}</section>`;
+}
+const ver = id => tab === id ? "" : `style="display:none"`;
+// Prueba formatos de mayor a menor tamaño y se queda con el más grande que
+// cabe en 1 hoja A4; si ninguno cabe, el más grande que cabe en 2, y así.
+// Un formato en el que alguna lista no cabe a lo ancho se descarta.
+const FORMATOS = [{c: 2, k: 1, d: "75mm"}, {c: 3, k: .9, d: "50mm"}, {c: 2, lado: 1, k: .9}, {c: 3, k: .8, d: "42mm"}, {c: 2, lado: 1, k: .8}];
+function ajustar(){
+  const pap = app.querySelector(".papel");
+  if (!pap || !pap.offsetWidth) return;
+  const ALTO = 268 * 96 / 25.4; // 297 mm − 2 × 12 de margen, con 5 mm de holgura
+  const poner = f => { pap.style.setProperty("--k", f.k); pap.style.setProperty("--cols", f.c); pap.style.setProperty("--dib", f.d || "none"); pap.classList.toggle("lado", !!f.lado); pap.classList.toggle("c2", f.c === 2); };
+  const paginas = f => {
+    poner(f);
+    if ([...pap.querySelectorAll(".lis")].some(l => l.scrollWidth > l.clientWidth + 1)) return Infinity;
+    const ini = pap.getBoundingClientRect().top + parseFloat(getComputedStyle(pap).paddingTop), filas = new Map();
+    for (const h of pap.querySelectorAll(".hoja")){
+      const r = h.getBoundingClientRect(), t = Math.round(r.top - ini);
+      filas.set(t, Math.max(filas.get(t) || 0, r.bottom - ini));
+    }
+    let n = 1, base = 0;
+    for (const [t, b] of [...filas].sort((a, b) => a[0] - b[0])) if (b - base > ALTO){ n++; base = t; }
+    return n;
+  };
+  const n = FORMATOS.map(paginas);
+  let menos = Math.min(...n), i = n.indexOf(menos);
+  if (!isFinite(menos)) i = 0; // por si acaso: el más grande
+  poner(FORMATOS[i]);
+  if (!isFinite(menos)) menos = Math.max(1, Math.ceil(pap.offsetHeight / ALTO));
+  const info = document.getElementById("info");
+  if (info) info.textContent = menos === 1 ? "Cabe en 1 hoja A4" : `Ocupa ${menos} hojas A4`;
+}
+function datosPedido(p){
+  return `<div class="caja ed"><div class="fila">${[["obra", "Calle"], ["cliente", "Cliente"]].map(([k, t]) =>
+  `<label>${t}<input data-ped="${k}" value="${esc(p[k])}"></label>`).join("")}</div></div>`;
+}
+function formVentana(p){
+  let n = 1; while (p.ventanas.some(v => v.nombre === "T" + n)) n++;
+  const v = p.ventanas.find(x => x.id === editando) || {color: (p.ventanas[p.ventanas.length - 1] || {}).color, nombre: "T" + n, config: SISTEMAS[0].configuraciones[0].id, cantidad: 1};
+  const sist = (buscar(v.config) || {s: SISTEMAS[0]}).s;
+  return `<form class="caja ed" id="fv" data-aper="${esc(v.apertura)}" data-junq="${esc(v.junquillo)}"><h3>${editando ? "Cambiar ventana" : "Añadir ventana"}</h3><div class="fila">
+  <label>Nombre<input name="nombre" value="${esc(v.nombre)}"></label>
+  <label class="ancha">Sistema<select name="sistema">${SISTEMAS.map((s, i) => `<option value="${i}" ${s === sist ? "selected" : ""}>${esc(s.sistema)} (${esc(s.tipo)})</option>`).join("")}</select></label>
+  <label class="ancha">Configuración<select name="config">${opcConfig(sist, v.config)}</select></label>
+  <label>Ancho de obra (mm)<input name="ancho" inputmode="decimal" value="${v.ancho ? fmt(v.ancho) : ""}"></label>
+  <label>Alto de obra (mm)<input name="alto" inputmode="decimal" value="${v.alto ? fmt(v.alto) : ""}"></label>
+  <label>Cantidad<input name="cantidad" inputmode="numeric" value="${v.cantidad}"></label>
+  <label class="ancha" id="lj">Grosor de vidrio / junquillo (opcional)<select name="junquillo"></select></label>
+  <label class="ancha" id="la">Apertura (opcional)<select name="apertura"></select></label>
+  <label>Color (ej. L.B)<input name="color" value="${esc(v.color)}"></label>
+  <label>Vidrio (ej. MATE)<input name="tvidrio" value="${esc(v.tvidrio)}"></label>
+  <label>Junto a la esquina (ej. tp 85)<input name="esquina" value="${esc(v.esquina)}"></label>
+  <label class="ancha">Notas (persiana, tubo…)<input name="notas" value="${esc(v.notas)}"></label>
+  </div><p class="aviso" id="av"></p><p class="error" id="ev" role="alert"></p>
+  <div class="fila"><button class="p">${editando ? "Guardar cambios" : "Añadir ventana"}</button>${editando ? `<button type="button" data-a="cancelar">Cancelar</button>` : ""}</div></form>`;
+}
+const opcConfig = (s, id) => s.configuraciones.map(c => `<option value="${c.id}" ${c.id === id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("");
+function cambiaConfig(){
+  const f = document.getElementById("fv"), b = buscar(f.config.value);
+  const js = b.s.junquillos_por_grosor_vidrio_mm, usa = js && b.c.piezas.some(p => p.perfil === "junquillo");
+  const antes = f.junquillo.value || f.dataset.junq;
+  f.junquillo.innerHTML = `<option value="">Sin indicar</option>` + (usa ? Object.keys(js).map(g =>
+    `<optgroup label="Vidrio ${g} mm"><option value="${g}">${g} mm, sin referencia</option>${js[g].map(r => `<option value="${g}|${r}">${g} mm — ${r}</option>`).join("")}</optgroup>`).join("") : "");
+  f.junquillo.value = antes; f.dataset.junq = "";
+  if (f.junquillo.selectedIndex < 0) f.junquillo.value = "";
+  document.getElementById("lj").hidden = !usa;
+  document.getElementById("lj").style.display = usa ? "" : "none";
+  const ops = aperturas(b), aa = f.apertura.value || f.dataset.aper;
+  f.dataset.aper = "";
+  f.apertura.innerHTML = `<option value="">Sin indicar</option>` + ops.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+  f.apertura.value = ops.some(o => o[0] === aa) ? aa : "";
+  document.getElementById("la").style.display = ops.length ? "" : "none";
+  document.getElementById("av").textContent = b.c.origen === SIN_COMPROBAR ? "⚠ Medidas de catálogo, sin comprobar en taller" : "";
+}
+function htmlVentana(r){
+  const v = r.v;
+  return `<div class="caja"><div class="ped"><h3>${esc(v.nombre)} — ${v.cantidad} ud${v.cantidad > 1 ? "s" : ""}</h3>
+  <div class="fila noimp ed"><button data-a="editar" data-id="${v.id}">Cambiar</button><button class="x" data-a="borrar" data-id="${v.id}">Borrar</button></div></div>
+  ${r.s ? `<div>${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>` : ""}
+  ${r.c && r.c.origen === SIN_COMPROBAR ? `<div class="aviso">⚠ Medidas de catálogo, sin comprobar en taller</div>` : ""}
+  <div>Obra ${fmt(v.ancho)} × ${fmt(v.alto)}${r.s ? ` → <span class="m">marco ${fmt(r.L)} × ${fmt(r.H)}</span>` : ""}</div>
+  ${r.error ? `<p class="error">${esc(r.error)} Esta ventana no entra en barras ni en vidrios.</p>` : `
+  <div class="tabla"><table><thead><tr><th>Perfil</th><th>Pieza</th><th class="n">Uds/ventana</th><th class="n">Total</th><th class="n">Medida</th><th>Ángulos</th></tr></thead><tbody>
+  ${r.piezas.map(p => `<tr><td>${esc(p.perfil)}</td><td>${esc(p.nombre)}${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ""}</td><td class="n">${p.uds}</td><td class="n">${p.uds * v.cantidad}</td><td class="n m">${fmt(p.medida)}</td><td>${ang(p.cortes)}</td></tr>`).join("")}
+  </tbody></table></div><div><b>Vidrio:</b> ${r.vidrio ? `<span class="m">${fmt(r.vidrio.ancho)} × ${fmt(r.vidrio.alto)}</span> — ${r.vidrio.uds} por ventana, ${r.vidrio.uds * v.cantidad} en total` : "vidrio sin dato"}</div>`}</div>`;
+}
+const cabecera = p => `<div>${[p.cliente, p.obra].filter(Boolean).map(x => `<b>${esc(x)}</b>`).join(" · ")}</div><span class="nota">${esc(p.fecha)}</span>`;
+const numHojas = b => Number((/_(\d)h/.exec(b.c.id) || [0, 1])[1]);
+// Apertura: la punta señala el lado de la manilla; la Λ es oscilobatiente.
+function aperturas(b){
+  if (b.s.tipo !== "practicable") return [];
+  return numHojas(b) === 1
+    ? [["1oi", "Oscilobatiente, manilla a la izquierda"], ["1od", "Oscilobatiente, manilla a la derecha"], ["1pi", "Practicable, manilla a la izquierda"], ["1pd", "Practicable, manilla a la derecha"]]
+    : [["2oi", "Oscilobatiente la hoja izquierda"], ["2od", "Oscilobatiente la hoja derecha"], ["2p", "Las dos solo practicables"]];
+}
+function dibujo(r){
+  const v = r.v, e = Math.min(190 / v.ancho, 210 / v.alto);
+  const w = Math.max(110, v.ancho * e), h = Math.max(120, v.alto * e), x = 160 - w / 2, y = 50, X = x + w, Y = y + h;
+  const n = numHojas(r), my = y + h / 2, ds = Math.min(34, h / 6);
+  const ln = (a, b, c, d) => `<path d="M${a} ${b}L${c} ${d}"/>`;
+  const tx = (a, b, t, z, m, mas) => `<text x="${a}" y="${b}" font-size="${z}" text-anchor="${m || "middle"}" ${mas || ""}>${esc(t)}</text>`;
+  let d = `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>` + ln(x, y, x - 10, y - 12) + ln(X, y, X + 10, y - 12) + ln(x, Y, x - 10, Y + 12) + ln(X, Y, X + 10, Y + 12);
+  for (let i = 1; i < n; i++) d += ln(x + w * i / n, my - ds * 1.4, x + w * i / n, my + ds * 1.4);
+  if (r.s.tipo === "corredera"){
+    const a = x + w * .25, b = X - w * .25;
+    d += ln(a, my, b, my) + `<path d="M${a + 7} ${my - 8}L${a} ${my}L${a + 7} ${my + 8}M${b - 7} ${my - 8}L${b} ${my}L${b - 7} ${my + 8}"/>`;
+  } else {
+    const aw = Math.min(16, w / n / 5);
+    const hoja = (cx, izq, osc) => { const k = izq ? -aw : aw;
+      d += `<path d="M${cx - k} ${my - ds}L${cx + k} ${my}L${cx - k} ${my + ds}"/>` + (osc ? `<path d="M${cx - aw} ${my + ds}L${cx} ${my - ds}L${cx + aw} ${my + ds}"/>` : ""); };
+    if (n === 1 && v.apertura) hoja(160, v.apertura[2] === "i", v.apertura[1] === "o");
+    if (n === 2){ hoja(x + w / 4, false, v.apertura === "2oi"); hoja(X - w / 4, true, v.apertura === "2od"); }
+  }
+  const t = r.vidrio ? fmt(r.vidrio.ancho) + " × " + fmt(r.vidrio.alto) : "vidrio sin dato";
+  d += tx(160, 34, v.nombre + (v.cantidad > 1 ? "  (" + v.cantidad + " uds)" : ""), 22)
+    + tx(160, Y - 9, t, Math.min(19, (w - 8) / t.length / .56)) + tx(160, Y + 28, fmt(v.ancho), 21)
+    + tx(x - 16, my, fmt(v.alto), 21, "middle", `transform="rotate(-90 ${x - 16} ${my})"`);
+  if (v.tvidrio) d += tx(160, y + 22, v.tvidrio, Math.min(17, (w - 8) / v.tvidrio.length / .7));
+  if (v.esquina) d += tx(X + 12, y + 8, v.esquina, Math.min(17, (306 - X) / v.esquina.length / .56), "start");
+  if (v.color) d += `<ellipse cx="290" cy="19" rx="28" ry="16"/>` + tx(290, 25, v.color, Math.min(16, 46 / v.color.length / .65));
+  return `<svg viewBox="0 0 320 ${Y + 38}" fill="none" stroke="#1f2d6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,sans-serif"><style>text{fill:#17202a;stroke:none;font-weight:600}</style>${d}</svg>`;
+}
+function hojaVentana(r){
+  if (r.error) return `<div class="hoja"><b>${esc(r.v.nombre)}</b><p class="error">${esc(r.error)}</p></div>`;
+  // Como en las hojas del taller: marco y hoja, primero la medida vertical.
+  const ps = r.piezas.map((p, i) => [p, i]), base = p => p.nombre.replace(/ (horizontal|vertical)/, "");
+  const orden = [...new Set(r.piezas.map(base))];
+  ps.sort((a, b) => orden.indexOf(base(a[0])) - orden.indexOf(base(b[0])) || / vertical/.test(b[0].nombre) - / vertical/.test(a[0].nombre) || a[1] - b[1]);
+  return `<div class="hoja ${r.s.tipo === "corredera" ? "cor" : ""}">${dibujo(r)}<div>
+  ${r.v.notas ? `<p><b>+ ${esc(r.v.notas)}</b></p>` : ""}
+  <div class="lis">${ps.map(([p]) => `<span>${esc(base(p))}</span><b>${fmt(p.medida)}</b><span>${p.uds * r.v.cantidad} ud${p.uds * r.v.cantidad > 1 ? "s" : ""}</span><i></i>`).join("")}</div>
+  <div class="nota">${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>${r.c.origen === SIN_COMPROBAR ? `<div class="aviso">⚠ Medidas de catálogo, sin comprobar en taller</div>` : ""}</div></div>`;
+}
+function htmlErrores(calcs){
+  const e = calcs.filter(r => r.error);
+  return e.length ? `<p class="error">Falta en esta lista por error: ${e.map(r => esc(r.v.nombre)).join(", ")}</p>` : "";
+}
+// Barras ya cortadas: se guardan por perfil + forma de la barra, así no se
+// pierden al reabrir. Si cambian las ventanas y una barra ya no existe, su marca se ignora.
+function grupos(g){
+  const iguales = new Map();
+  for (const b of g.barras){
+    const k = filas(b.piezas);
+    if (!iguales.has(k)) iguales.set(k, {b, n: 0, clave: g.perfil + "|" + b.medidas.map(m => Math.round(m * 100)).sort((x, y) => y - x).join(",")});
+    iguales.get(k).n++;
+  }
+  const c = (ped() || {}).cortadas || {};
+  for (const x of iguales.values()) x.hechas = Math.min(x.n, c[x.clave] || 0);
+  return iguales;
+}
+const hechasPerfil = g => [...grupos(g).values()].reduce((s, x) => s + x.hechas, 0);
+function htmlBarras(calcs){
+  const reps = repartoPedido(calcs);
+  if (!reps.length) return `<h2>Barras</h2>${htmlErrores(calcs)}<p class="nota">Sin piezas.</p>`;
+  const total = reps.reduce((s, g) => s + g.barras.length, 0), hechas = reps.reduce((s, g) => s + hechasPerfil(g), 0);
+  return `<h2>Barras</h2>${htmlErrores(calcs)}
+  <div class="caja"><h3>1. Barras que necesitas</h3><div class="tabla"><table><thead><tr><th>Perfil</th><th>Para qué es</th><th class="n">Barras de ${T.largo_barra_mm}</th><th class="n">Cortadas</th></tr></thead><tbody>
+  ${reps.map(g => `<tr><td class="m">${esc(g.perfil)}</td><td>${esc(usos(g))}</td><td class="n grande">${g.barras.length}</td><td class="n prog">${hechasPerfil(g)} / ${g.barras.length}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="ped"><span class="prog">${hechas === total ? "Todas las barras cortadas" : `Llevas ${hechas} de ${total} barras cortadas`}</span>${hechas ? `<button data-a="reiniciar">Desmarcar todo</button>` : ""}</div></div>
+  <div class="caja"><h3>2. Cómo cortar cada barra</h3><div>Cada dibujo es una barra entera. Corta de izquierda a derecha: lo azul son las piezas y lo rayado es lo que sobra. El disco (${T.disco_mm} mm) ya está descontado. Cuando termines una barra, toca su botón para marcarla como cortada.</div></div>
+  ${reps.map(htmlPerfil).join("")}`;
+}
+function usos(g){
+  const n = new Set();
+  for (const b of g.barras) for (const p of b.piezas) n.add(p.nombre.replace(/ (horizontal|vertical)/g, ""));
+  return [...n].join(", ");
+}
+// Las barras que se cortan exactamente igual se enseñan una sola vez.
+function htmlPerfil(g){
+  const iguales = grupos(g);
+  return `<div class="caja larga"><h3>${esc(g.perfil)} · ${esc(usos(g))} — ${g.barras.length} barra${g.barras.length > 1 ? "s" : ""} <span class="prog">(${hechasPerfil(g)} cortada${hechasPerfil(g) === 1 ? "" : "s"})</span></h3>
+  ${g.optimo ? "" : `<div class="aviso">Mejor reparto encontrado; podría existir otro con menos barras</div>`}
+  ${[...iguales].map(([html, {b, n, clave, hechas}]) => `<div class="barra${hechas === n ? " lista" : ""}"><div class="ped"><b>${n === 1 ? "1 barra así:" : n + " barras iguales, cada una así:"}</b><span>Sobra <b>${fmt(b.sobra)} mm</b>${n > 1 ? " en cada una" : ""}</span></div>
+  <div class="dib">${b.piezas.map(x => `<span style="width:${x.medida / T.largo_barra_mm * 100}%">${fmt(x.medida)}</span>`).join("")}</div>
+  <div class="tabla"><table><thead><tr><th class="n">Corta</th><th class="n">Medida</th><th>Ángulos</th><th>Pieza</th><th>Ventana</th></tr></thead><tbody>${html}</tbody></table></div>
+  <div class="hechas">${Array.from({length: n}, (_, i) => `<button class="${i < hechas ? "ok" : ""}" data-a="corte" data-k="${esc(clave)}" data-i="${i}" aria-pressed="${i < hechas}">${i < hechas ? "✓ " : ""}${n === 1 ? "Cortada" : "Barra " + (i + 1)}</button>`).join("")}</div></div>`).join("")}</div>`;
+}
+function filas(ps){
+  const g = new Map();
+  for (const p of ps){
+    const k = `<td class="n m">${fmt(p.medida)}</td><td>${ang(p.cortes)}</td><td>${esc(p.nombre)}</td><td>${esc(p.ventana)}</td>`;
+    g.set(k, (g.get(k) || 0) + 1);
+  }
+  return [...g].map(([k, n]) => `<tr><td class="n">${n} ud${n > 1 ? "s" : ""}</td>${k}</tr>`).join("");
+}
+function htmlVidrios(calcs){
+  const vs = vidriosPedido(calcs), sin = calcs.filter(r => !r.error && !r.vidrio);
+  return `<h2>Vidrios</h2>${htmlErrores(calcs)}<div class="caja">${vs.length ? `<div class="tabla"><table><thead><tr><th class="n">Uds</th><th class="n">Ancho</th><th class="n">Alto</th><th>Grosor</th><th>Ventanas</th></tr></thead><tbody>
+  ${vs.map(x => `<tr><td class="n m">${x.uds}</td><td class="n m">${fmt(x.ancho)}</td><td class="n m">${fmt(x.alto)}</td><td>${x.grosor ? esc(x.grosor) + " mm" : "—"}</td><td>${x.ventanas.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  ${sin.map(r => `<div class="aviso">${esc(r.v.nombre)} (${r.v.cantidad} uds): vidrio sin dato</div>`).join("")}${!vs.length && !sin.length ? `<span class="nota">Sin vidrios.</span>` : ""}</div>`;
+}
+
+app.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  if (f.id === "fp"){
+    for (const k in d) d[k] = d[k].trim();
+    if (!d.obra && !d.cliente){ document.getElementById("ep").textContent = "Escribe al menos la calle o el cliente."; return; }
+    const p = {id: nuevoId(), ...d, fecha: new Date().toLocaleDateString("es-ES"), ventanas: []};
+    pedidos.push(p); actual = p.id; tab = "ventanas"; guardar(); pintar(); return;
+  }
+  const v = {id: editando || nuevoId(), nombre: d.nombre.trim(), config: d.config, ancho: num(d.ancho), alto: num(d.alto), cantidad: num(d.cantidad), junquillo: d.junquillo || "", apertura: d.apertura || "", color: d.color.trim(), tvidrio: d.tvidrio.trim(), esquina: d.esquina.trim(), notas: d.notas.trim()};
+  const p = ped(), mal = t => { document.getElementById("ev").textContent = t; };
+  if (!v.nombre) return mal("Falta el nombre.");
+  if (p.ventanas.some(x => x.id !== v.id && x.nombre === v.nombre)) return mal("Ya hay una ventana llamada " + v.nombre + ".");
+  if (isNaN(v.ancho) || isNaN(v.alto)) return mal("Escribe ancho y alto en mm (sin punto de miles).");
+  if (!Number.isInteger(v.cantidad) || v.cantidad < 1 || v.cantidad > 500) return mal("La cantidad debe ser un número entero entre 1 y 500.");
+  const r = calcular(v);
+  if (r.error) return mal(r.error);
+  const i = p.ventanas.findIndex(x => x.id === v.id);
+  if (i < 0) p.ventanas.push(v); else p.ventanas[i] = v;
+  editando = null; guardar(); pintar();
+});
+app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "fc"){
+    if (t.files[0]) t.files[0].text().then(cargarCopia, () => aviso("No se ha podido leer el archivo.", true));
+    t.value = "";
+    return;
+  }
+  if (t.dataset.ped){ ped()[t.dataset.ped] = t.value.trim(); guardar();
+    app.querySelector("h1").textContent = titulo(ped()); const p = ped();
+    app.querySelector(".cab").innerHTML = cabecera(p); }
+  if (t.name === "sistema") t.form.config.innerHTML = opcConfig(SISTEMAS[t.value]);
+  if (t.name === "sistema" || t.name === "config") cambiaConfig();
+});
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const {a, id} = b.dataset;
+  if (a === "imprimir") return window.print();
+  if (a === "copia") return guardarCopia();
+  if (a === "compartir"){ const p = pedidos.find(x => x.id === id); return guardarCopia([p], "pedido " + titulo(p)); }
+  if (a === "corte"){
+    const p = ped(), k = b.dataset.k, i = Number(b.dataset.i), hechas = (p.cortadas || {})[k] || 0;
+    p.cortadas = p.cortadas || {};
+    p.cortadas[k] = i < hechas ? i : i + 1;
+    if (!p.cortadas[k]) delete p.cortadas[k];
+    guardar(); const y = scrollY; pintar(); scrollTo(0, y); return;
+  }
+  if (a === "reiniciar"){
+    if (!confirm("¿Desmarcar todas las barras cortadas de este pedido?")) return;
+    delete ped().cortadas; guardar(); const y = scrollY; pintar(); scrollTo(0, y); return;
+  }
+  if (a === "cargar") return document.getElementById("fc").click();
+  if (a === "abrir"){ actual = id; tab = "ventanas"; editando = null; }
+  if (a === "lista"){ actual = null; editando = null; }
+  if (a === "tab") tab = id;
+  if (a === "editar") editando = id;
+  if (a === "cancelar") editando = null;
+  if (a === "borrarPedido"){
+    if (!confirm("¿Borrar este pedido? No se puede recuperar.")) return;
+    pedidos = pedidos.filter(p => p.id !== id); guardar();
+  }
+  if (a === "borrar"){
+    if (!confirm("¿Borrar esta ventana?")) return;
+    ped().ventanas = ped().ventanas.filter(v => v.id !== id);
+    if (editando === id) editando = null;
+    guardar();
+  }
+  pintar();
+  if (a === "editar") document.getElementById("fv").scrollIntoView();
+  if (a === "abrir" || a === "lista" || a === "tab") scrollTo(0, 0);
+});
+pintar();
+// Como app (GitHub Pages): se guarda en el dispositivo y funciona sin conexión.
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
