@@ -10,7 +10,7 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - `cortes`: ángulo de cada extremo. [45,45] inglete, [90,90] recto, [45,90] uno de cada.
 - `vidrio`: fórmulas sobre L y H del marco. Si una configuración no tiene `vidrio`, mostrar "vidrio sin dato".
 - No redondear: se dejan los ,5.
-- Sistemas con `"activo": false` (la corredera fría) no se muestran.
+- Sistemas con `"activo": false` no se muestran. (La corredera fría ya es «Alba Pros 70 fría» y está activa desde 17/12/2026.)
 - Las configuraciones con `"origen": "catalogo (sin comprobar en taller)"` se usan igual, pero con un aviso pequeño.
 
 ## Qué tiene que hacer
@@ -27,7 +27,7 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - Guardar los pedidos en el navegador (localStorage) para no perderlos.
 
 ## Comprobaciones (deben dar exactamente esto)
-- Corredera 70 RPT 2 hojas, obra 2105 × 2500 → marco 2097 / 2492, hoja vertical 2438, clásica 1026,5, vidrio 964 × 2318.
+- Corredera 70 RPT 2 hojas (cruce panorámico), obra 2105 × 2500 → marco 2097 / 2492, hoja vertical 2438, clásica 1026,5, vidrio 964,5 × 2318 (ancho cambiado de 964 a 964,5 el 17/12/2026: la nota del jefe dice vidrio ancho = hoja − 62).
 - Practicable 65 RPT 1 hoja, obra 500 × 1100 → marco 492 / 1092, hoja 441 / 1041, vidrio 332 × 932.
 - Practicable 65 RPT 2 hojas, obra 1230 × 1270 → marco 1222 / 1262, hoja vertical 1211, hoja horizontal 583, inversor 1140, vidrio 474 × 1102.
 
@@ -39,3 +39,4 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - Botón «Compartir» (pedido suelto o todos): abre el menú de compartir (AirDrop…) o descarga el archivo; se recibe con «Cargar copia».
 - Interfaz (15/12/2026): estilo «plano técnico» elegido por Marc (fondo #0F2A47 con cuadrícula, acento amarillo #F2C14E, IBM Plex Sans/Mono en `fuentes/`). Pestañas fijas abajo (Ventanas, Barras, Vidrios, Imprimir); ventanas como fichas con dibujo; añadir ventana en 3 pasos (tocar tipo, ancho/alto, cantidad) con «Más datos» plegado y marco/vidrio en vivo. La hoja impresa no cambia.
 - Junquillo (15/12/2026, Marc): en el taller casi nunca se usa (solo p. ej. con vidrio laminado). Cada ventana elige «¿Lleva junquillo?»: por defecto NO, y entonces sus piezas de junquillo no salen en piezas, barras ni impresión. `junquillo` = "" (no), "si" (sí sin grosor) o "grosor|ref". La fórmula del vidrio no cambia.
+- Notas del jefe (17/12/2026), mandan sobre todo lo demás. Vidrio = hoja − X. Pros 70 cruce recto 2h: hoja H−54, L/2+9, vidrio −120 (ancho y alto); recto 3h 3 carriles: H−54, L/3+28, vidrio −120; Pros 70 panorámico 2h: H−54, L/2−22, vidrio alto −120, ancho −62; Alba abisagrada hoja pequeña: 1h L−33,4/H−33,4, 2h L/2−19,3/H−33,4, vidrio −104; hoja grande 66174: igual, vidrio −156; 65 RPT: H−51, L/2−28, vidrio −109; Pros 70 fría panorámico 2h: H−54, L/2−23, vidrio alto −115, ancho −60. Las configuraciones con `aviso` lo muestran en pequeño (piezas que faltan por saber).

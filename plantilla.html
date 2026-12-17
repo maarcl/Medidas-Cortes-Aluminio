@@ -140,6 +140,8 @@ details.mas .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(
 const CAT = JSON.parse(document.getElementById("catalogo").textContent);
 const T = CAT.taller, EPS = 1e-6;
 const SIN_COMPROBAR = "catalogo (sin comprobar en taller)";
+// Aviso pequeño de una configuración: el suyo propio, o el de «sin comprobar».
+const avisoDe = c => c ? (c.aviso || (c.origen === SIN_COMPROBAR ? "Medidas de catálogo, sin comprobar en taller" : "")) : "";
 const SISTEMAS = CAT.sistemas.filter(s => s.activo !== false);
 function buscar(id){
   for (const s of SISTEMAS) for (const c of s.configuraciones) if (c.id === id) return {s, c};
@@ -503,7 +505,7 @@ function fichaVentana(r, i){
   if (!ab) return `<div>${cab}</div>`;
   return `<div style="grid-column:1/-1">${cab}<div class="detalle">
   <p class="sub" style="padding-top:12px">${r.s ? esc(r.s.sistema) : ""}${v.color ? " · color " + esc(v.color) : ""}${v.tvidrio ? " · vidrio " + esc(v.tvidrio) : ""}${v.notas ? " · " + esc(v.notas) : ""}</p>
-  ${r.c && r.c.origen === SIN_COMPROBAR ? `<p class="aviso">Medidas de catálogo, sin comprobar en taller</p>` : ""}
+  ${avisoDe(r.c) ? `<p class="aviso">${esc(avisoDe(r.c))}</p>` : ""}
   ${r.error ? "" : `<table class="piezas"><tbody>${r.piezas.map(x => `<tr><td>${esc(x.nombre)}<div class="perf">${esc(x.perfil)} · ${ang(x.cortes)}</div>${x.nota ? `<div class="sub">${esc(x.nota)}</div>` : ""}</td><td class="n mono" style="font-size:17px">${fmt(x.medida)}</td><td class="n sub">${uds(x.uds * v.cantidad)}</td></tr>`).join("")}
   <tr><td>Vidrio</td><td class="n mono" style="font-size:17px">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</td><td class="n sub">${r.vidrio ? uds(r.vidrio.uds * v.cantidad) : ""}</td></tr></tbody></table>`}
   <div class="fila"><button class="p" data-a="editar" data-id="${v.id}" style="flex:1">Cambiar</button><button data-a="duplicar" data-id="${v.id}" style="flex:1">Duplicar</button><button class="x" data-a="borrar" data-id="${v.id}">Borrar</button></div></div></div>`;
@@ -561,7 +563,7 @@ function cambiaConfig(){
   f.apertura.innerHTML = `<option value="">Sin indicar</option>` + ops.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
   f.apertura.value = ops.some(o => o[0] === aa) ? aa : "";
   document.getElementById("la").style.display = ops.length ? "" : "none";
-  document.getElementById("av").textContent = b.c.origen === SIN_COMPROBAR ? "Medidas de catálogo, sin comprobar en taller" : "";
+  document.getElementById("av").textContent = avisoDe(b.c);
 }
 // Marco y vidrio mientras se escribe.
 function vistaPrevia(){
@@ -645,7 +647,7 @@ function hojaVentana(r){
   return `<div class="hoja ${r.s.tipo === "corredera" ? "cor" : ""}">${dibujo(r)}<div>
   ${r.v.notas ? `<p><b>+ ${esc(r.v.notas)}</b></p>` : ""}
   <div class="lis">${ps.map(([p]) => `<span>${esc(base(p))}</span><b>${fmt(p.medida)}</b><span>${p.uds * r.v.cantidad} ud${p.uds * r.v.cantidad > 1 ? "s" : ""}</span><i></i>`).join("")}</div>
-  <div class="nota">${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>${r.c.origen === SIN_COMPROBAR ? `<div class="aviso">⚠ Medidas de catálogo, sin comprobar en taller</div>` : ""}</div></div>`;
+  <div class="nota">${esc(r.s.sistema)} · ${esc(r.c.nombre)}</div>${avisoDe(r.c) ? `<div class="aviso">⚠ ${esc(avisoDe(r.c))}</div>` : ""}</div></div>`;
 }
 
 function htmlErrores(calcs){

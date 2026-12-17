@@ -20,7 +20,7 @@
       "configuraciones": [
         {
           "id": "70rpt_2h",
-          "nombre": "Corredera dos hojas",
+          "nombre": "Corredera dos hojas cruce panorámico",
           "piezas": [
             {
               "perfil": "RT865",
@@ -75,12 +75,66 @@
             }
           ],
           "vidrio": {
-            "ancho": "L/2-84.5",
+            "ancho": "L/2-84",
             "alto": "H-174",
             "uds": 2,
-            "explicacion": "ancho = clasica - 62.5 ; alto = hoja vertical - 120"
+            "explicacion": "hoja - 62 en ancho, hoja - 120 en alto (notas del jefe)"
           },
           "origen": "taller (comprobado con pedido N4128)"
+        },
+        {
+          "id": "70rpt_2h_recto",
+          "nombre": "Corredera dos hojas cruce recto",
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; si lleva perfil de cruce u otra pieza, falta añadirla",
+          "piezas": [
+            {
+              "perfil": "RT865",
+              "nombre": "Marco horizontal",
+              "uds": 2,
+              "formula": "L",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "RT865",
+              "nombre": "Marco vertical",
+              "uds": 2,
+              "formula": "H",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "RT861",
+              "nombre": "Hoja horizontal",
+              "uds": 4,
+              "formula": "L/2+9",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "RT861",
+              "nombre": "Hoja vertical",
+              "uds": 4,
+              "formula": "H-54",
+              "cortes": [
+                45,
+                45
+              ]
+            }
+          ],
+          "vidrio": {
+            "ancho": "L/2-111",
+            "alto": "H-174",
+            "uds": 2,
+            "explicacion": "hoja - 120 en ancho y alto (notas del jefe)"
+          }
         },
         {
           "id": "70rpt_3h_2c",
@@ -141,7 +195,7 @@
         },
         {
           "id": "70rpt_3h_3carriles",
-          "nombre": "Corredera tres hojas tres carriles",
+          "nombre": "Corredera tres hojas tres carriles cruce recto",
           "piezas": [
             {
               "perfil": "RT863",
@@ -194,7 +248,14 @@
               ]
             }
           ],
-          "origen": "catalogo (sin comprobar en taller)"
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; el perfil de cruce es del catálogo, sin comprobar",
+          "vidrio": {
+            "ancho": "L/3-92",
+            "alto": "H-174",
+            "uds": 3,
+            "explicacion": "hoja - 120 en ancho y alto (notas del jefe)"
+          }
         },
         {
           "id": "70rpt_3h_2c_panoramicos",
@@ -716,14 +777,236 @@
       }
     },
     {
-      "sistema": "Corredera fria (serie sin identificar)",
+      "sistema": "Alba abisagrada",
+      "tipo": "practicable",
+      "nota": "Notas del jefe (17/12/2026). Hoja pequeña y hoja grande 66174.",
+      "configuraciones": [
+        {
+          "id": "abis_peq_1h",
+          "nombre": "Una hoja (hoja pequeña)",
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; perfiles e inversor sin dato",
+          "piezas": [
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco horizontal",
+              "uds": 2,
+              "formula": "L",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco vertical",
+              "uds": 2,
+              "formula": "H",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja pequeña",
+              "nombre": "Hoja horizontal",
+              "uds": 2,
+              "formula": "L-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja pequeña",
+              "nombre": "Hoja vertical",
+              "uds": 2,
+              "formula": "H-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            }
+          ],
+          "vidrio": {
+            "ancho": "L-137.4",
+            "alto": "H-137.4",
+            "uds": 1,
+            "explicacion": "hoja - 104 en ancho y alto"
+          }
+        },
+        {
+          "id": "abis_peq_2h",
+          "nombre": "Dos hojas (hoja pequeña)",
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; perfiles e inversor sin dato",
+          "piezas": [
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco horizontal",
+              "uds": 2,
+              "formula": "L",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco vertical",
+              "uds": 2,
+              "formula": "H",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja pequeña",
+              "nombre": "Hoja horizontal",
+              "uds": 4,
+              "formula": "L/2-19.3",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja pequeña",
+              "nombre": "Hoja vertical",
+              "uds": 4,
+              "formula": "H-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            }
+          ],
+          "vidrio": {
+            "ancho": "L/2-123.3",
+            "alto": "H-137.4",
+            "uds": 2,
+            "explicacion": "hoja - 104 en ancho y alto"
+          }
+        },
+        {
+          "id": "abis_gra_1h",
+          "nombre": "Una hoja (hoja grande 66174)",
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; perfiles e inversor sin dato",
+          "piezas": [
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco horizontal",
+              "uds": 2,
+              "formula": "L",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco vertical",
+              "uds": 2,
+              "formula": "H",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja grande 66174",
+              "nombre": "Hoja horizontal",
+              "uds": 2,
+              "formula": "L-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja grande 66174",
+              "nombre": "Hoja vertical",
+              "uds": 2,
+              "formula": "H-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            }
+          ],
+          "vidrio": {
+            "ancho": "L-189.4",
+            "alto": "H-189.4",
+            "uds": 1,
+            "explicacion": "hoja - 156 en ancho y alto"
+          }
+        },
+        {
+          "id": "abis_gra_2h",
+          "nombre": "Dos hojas (hoja grande 66174)",
+          "origen": "notas del jefe (17/12/2026)",
+          "aviso": "Hojas y vidrio de las notas del jefe; perfiles e inversor sin dato",
+          "piezas": [
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco horizontal",
+              "uds": 2,
+              "formula": "L",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "Marco abisagrada (ref. sin dato)",
+              "nombre": "Marco vertical",
+              "uds": 2,
+              "formula": "H",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja grande 66174",
+              "nombre": "Hoja horizontal",
+              "uds": 4,
+              "formula": "L/2-19.3",
+              "cortes": [
+                45,
+                45
+              ]
+            },
+            {
+              "perfil": "hoja hoja grande 66174",
+              "nombre": "Hoja vertical",
+              "uds": 4,
+              "formula": "H-33.4",
+              "cortes": [
+                45,
+                45
+              ]
+            }
+          ],
+          "vidrio": {
+            "ancho": "L/2-175.3",
+            "alto": "H-189.4",
+            "uds": 2,
+            "explicacion": "hoja - 156 en ancho y alto"
+          }
+        }
+      ]
+    },
+    {
+      "sistema": "Alba Pros 70 fría",
       "tipo": "corredera",
-      "activo": false,
-      "nota": "Desactivada hasta saber la serie. Reglas sacadas del pedido de 525x705.",
+      "nota": "Serie identificada en las notas del jefe (17/12/2026).",
       "configuraciones": [
         {
           "id": "fria_2h",
-          "nombre": "Corredera dos hojas",
+          "nombre": "Corredera dos hojas cruce panorámico",
           "origen": "taller",
           "piezas": [
             {
@@ -768,10 +1051,10 @@
             }
           ],
           "vidrio": {
-            "ancho": "L/2-83.5",
+            "ancho": "L/2-83",
             "alto": "H-169",
             "uds": 2,
-            "explicacion": "ancho = clasica - 60.5 ; alto = hoja vertical - 115"
+            "explicacion": "hoja - 60 en ancho, hoja - 115 en alto (notas del jefe)"
           }
         }
       ]
