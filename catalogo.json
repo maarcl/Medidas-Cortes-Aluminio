@@ -779,7 +779,7 @@
     {
       "sistema": "Alba abisagrada",
       "tipo": "practicable",
-      "nota": "Notas del jefe (17/12/2026). Hoja pequeña y hoja grande 66174.",
+      "nota": "Notas del jefe (17/12/2026). Hoja pequeña y hoja grande 66174. Escondida a petición de Marc hasta completar perfiles e inversor.",
       "configuraciones": [
         {
           "id": "abis_peq_1h",
@@ -997,7 +997,8 @@
             "explicacion": "hoja - 156 en ancho y alto"
           }
         }
-      ]
+      ],
+      "activo": false
     },
     {
       "sistema": "Alba Pros 70 fría",

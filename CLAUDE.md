@@ -10,7 +10,7 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - `cortes`: ángulo de cada extremo. [45,45] inglete, [90,90] recto, [45,90] uno de cada.
 - `vidrio`: fórmulas sobre L y H del marco. Si una configuración no tiene `vidrio`, mostrar "vidrio sin dato".
 - No redondear: se dejan los ,5.
-- Sistemas con `"activo": false` no se muestran. (La corredera fría ya es «Alba Pros 70 fría» y está activa desde 17/12/2026.)
+- Sistemas con `"activo": false` no se muestran. (La corredera fría ya es «Alba Pros 70 fría» y está activa desde 17/12/2026. «Alba abisagrada» está escondida (`activo: false`) hasta saber perfiles e inversor.)
 - Las configuraciones con `"origen": "catalogo (sin comprobar en taller)"` se usan igual, pero con un aviso pequeño.
 
 ## Qué tiene que hacer
