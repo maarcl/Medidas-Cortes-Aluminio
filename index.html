@@ -500,14 +500,14 @@ function fichaVentana(r, i){
   ${r.s ? mini(r, ab ? "var(--acento)" : "var(--texto)", 64, 50, v.apertura) : ""}
   <div class="t"><div class="entre"><h3>${esc(v.nombre)}</h3><span class="sub">${uds(v.cantidad)}</span></div>
   <span class="sub">${r.c ? esc(r.c.nombre) : "Configuración desconocida"}</span>
-  <span class="mono" style="font-size:19px">${dim(v.ancho, v.alto)}</span>
-  ${r.error ? `<span class="error">${esc(r.error)}</span>` : `<span class="sub">Marco <span class="mono">${dim(r.L, r.H)}</span> · Vidrio <span class="mono">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</span></span>`}</div></button>`;
+  <span class="mono" style="font-size:19px">${dim(v.alto, v.ancho)}</span>
+  ${r.error ? `<span class="error">${esc(r.error)}</span>` : `<span class="sub">Marco <span class="mono">${dim(r.H, r.L)}</span> · Vidrio <span class="mono">${r.vidrio ? dim(r.vidrio.alto, r.vidrio.ancho) : "sin dato"}</span></span>`}</div></button>`;
   if (!ab) return `<div>${cab}</div>`;
   return `<div style="grid-column:1/-1">${cab}<div class="detalle">
   <p class="sub" style="padding-top:12px">${r.s ? esc(r.s.sistema) : ""}${v.color ? " · color " + esc(v.color) : ""}${v.tvidrio ? " · vidrio " + esc(v.tvidrio) : ""}${v.notas ? " · " + esc(v.notas) : ""}</p>
   ${avisoDe(r.c) ? `<p class="aviso">${esc(avisoDe(r.c))}</p>` : ""}
   ${r.error ? "" : `<table class="piezas"><tbody>${r.piezas.map(x => `<tr><td>${esc(x.nombre)}<div class="perf">${esc(x.perfil)} · ${ang(x.cortes)}</div>${x.nota ? `<div class="sub">${esc(x.nota)}</div>` : ""}</td><td class="n mono" style="font-size:17px">${fmt(x.medida)}</td><td class="n sub">${uds(x.uds * v.cantidad)}</td></tr>`).join("")}
-  <tr><td>Vidrio</td><td class="n mono" style="font-size:17px">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</td><td class="n sub">${r.vidrio ? uds(r.vidrio.uds * v.cantidad) : ""}</td></tr></tbody></table>`}
+  <tr><td>Vidrio</td><td class="n mono" style="font-size:17px">${r.vidrio ? dim(r.vidrio.alto, r.vidrio.ancho) : "sin dato"}</td><td class="n sub">${r.vidrio ? uds(r.vidrio.uds * v.cantidad) : ""}</td></tr></tbody></table>`}
   <div class="fila"><button class="p" data-a="editar" data-id="${v.id}" style="flex:1">Cambiar</button><button data-a="duplicar" data-id="${v.id}" style="flex:1">Duplicar</button><button class="x" data-a="borrar" data-id="${v.id}">Borrar</button></div></div></div>`;
 }
 function siguienteNombre(p){ let n = 1; while (p.ventanas.some(v => v.nombre === "T" + n)) n++; return "T" + n; }
@@ -524,8 +524,8 @@ function formVentana(p){
    <label id="lj">¿Lleva junquillo? <span class="sub" style="font-weight:400">Solo si va con vidrio laminado u otro que lo necesite</span><select name="junquillo"></select></label>
    <p class="aviso" id="av"></p></div>
   <div class="paso"><b>2. Medida de obra (mm)</b><div class="dos">
-   <label>Ancho<input class="num" name="ancho" inputmode="decimal" enterkeyhint="next" value="${v.ancho ? fmt(v.ancho) : ""}" placeholder="0"></label>
-   <label>Alto<input class="num" name="alto" inputmode="decimal" enterkeyhint="done" value="${v.alto ? fmt(v.alto) : ""}" placeholder="0"></label></div>
+   <label>Alto<input class="num" name="alto" inputmode="decimal" enterkeyhint="next" value="${v.alto ? fmt(v.alto) : ""}" placeholder="0"></label>
+   <label>Ancho<input class="num" name="ancho" inputmode="decimal" enterkeyhint="done" value="${v.ancho ? fmt(v.ancho) : ""}" placeholder="0"></label></div>
    <p class="sub" id="prev" aria-live="polite"></p></div>
   <div class="entre" style="align-items:center"><b>3. Cuántas</b><div class="contador"><button type="button" data-a="menos" aria-label="Una menos">−</button><input name="cantidad" inputmode="numeric" value="${v.cantidad}" aria-label="Cantidad"><button type="button" data-a="mas" aria-label="Una más">+</button></div></div>
   <details class="mas"${v.apertura || v.color || v.tvidrio || v.esquina || v.notas ? " open" : ""}><summary><span>Más datos <span class="sub">(opcional)</span></span></summary><div class="rejilla">
@@ -547,7 +547,7 @@ function prepararForm(){
   const f = document.getElementById("fv");
   if (!f) return;
   cambiaConfig(); vistaPrevia();
-  if (!f.ancho.value) setTimeout(() => f.ancho.focus({preventScroll: true}), 350);
+  if (!f.alto.value) setTimeout(() => f.alto.focus({preventScroll: true}), 350);
 }
 function cambiaConfig(){
   const f = document.getElementById("fv"), b = buscar(f.config.value);
@@ -569,9 +569,9 @@ function cambiaConfig(){
 function vistaPrevia(){
   const f = document.getElementById("fv"), o = document.getElementById("prev");
   const a = num(f.ancho.value), h = num(f.alto.value);
-  if (isNaN(a) || isNaN(h)){ o.innerHTML = "Escribe ancho y alto para ver el marco y el vidrio."; return; }
+  if (isNaN(a) || isNaN(h)){ o.innerHTML = "Escribe alto y ancho para ver el marco y el vidrio."; return; }
   const r = calcular({config: f.config.value, ancho: a, alto: h, cantidad: 1});
-  o.innerHTML = r.error ? `<span class="error">${esc(r.error)}</span>` : `Marco <span class="mono" style="color:var(--texto)">${dim(r.L, r.H)}</span> · Vidrio <span class="mono" style="color:var(--texto)">${r.vidrio ? dim(r.vidrio.ancho, r.vidrio.alto) : "sin dato"}</span>`;
+  o.innerHTML = r.error ? `<span class="error">${esc(r.error)}</span>` : `Marco <span class="mono" style="color:var(--texto)">${dim(r.H, r.L)}</span> · Vidrio <span class="mono" style="color:var(--texto)">${r.vidrio ? dim(r.vidrio.alto, r.vidrio.ancho) : "sin dato"}</span>`;
 }
 const cabecera = p => `<div>${[p.cliente, p.obra].filter(Boolean).map(x => `<b>${esc(x)}</b>`).join(" · ")}</div><span class="nota">${esc(p.fecha)}</span>`;
 // Prueba formatos de mayor a menor tamaño y se queda con el más grande que
@@ -629,7 +629,7 @@ function dibujo(r){
     if (n === 1 && v.apertura) hoja(160, v.apertura[2] === "i", v.apertura[1] === "o");
     if (n === 2){ hoja(x + w / 4, false, v.apertura === "2oi"); hoja(X - w / 4, true, v.apertura === "2od"); }
   }
-  const t = r.vidrio ? fmt(r.vidrio.ancho) + " × " + fmt(r.vidrio.alto) : "vidrio sin dato";
+  const t = r.vidrio ? fmt(r.vidrio.alto) + " × " + fmt(r.vidrio.ancho) : "vidrio sin dato";
   d += tx(160, 34, v.nombre + (v.cantidad > 1 ? "  (" + v.cantidad + " uds)" : ""), 22)
     + tx(160, Y - 9, t, Math.min(19, (w - 8) / t.length / .56)) + tx(160, Y + 28, fmt(v.ancho), 21)
     + tx(x - 16, my, fmt(v.alto), 21, "middle", `transform="rotate(-90 ${x - 16} ${my})"`);
@@ -707,9 +707,9 @@ function filas(ps){
 }
 function htmlVidrios(calcs){
   const vs = vidriosPedido(calcs), sin = calcs.filter(r => !r.error && !r.vidrio), tot = vs.reduce((s, x) => s + x.uds, 0);
-  return `<div class="entre" style="margin-top:14px"><span style="font-weight:600"><span class="mono">${tot}</span> vidrios</span><span class="sub">ancho × alto en mm</span></div>${htmlErrores(calcs)}
+  return `<div class="entre" style="margin-top:14px"><span style="font-weight:600"><span class="mono">${tot}</span> vidrios</span><span class="sub">alto × ancho en mm</span></div>${htmlErrores(calcs)}
   <div class="lista">${vs.map((x, i) => `<div class="caja aparece" style="animation-delay:${Math.min(i, 8) * 40}ms;display:flex;justify-content:space-between;align-items:center;gap:12px">
-  <div><div class="mono" style="font-size:22px">${dim(x.ancho, x.alto)}</div><div class="sub">${x.ventanas.map(esc).join(", ")}${x.grosor ? " · " + esc(x.grosor) + " mm" : ""}</div></div>
+  <div><div class="mono" style="font-size:22px">${dim(x.alto, x.ancho)}</div><div class="sub">${x.ventanas.map(esc).join(", ")}${x.grosor ? " · " + esc(x.grosor) + " mm" : ""}</div></div>
   <div style="text-align:right"><div class="mono" style="font-size:24px;color:var(--acento)">${x.uds}</div><div class="sub">uds</div></div></div>`).join("")}</div>
   ${sin.map(r => `<p class="aviso">${esc(r.v.nombre)} (${uds(r.v.cantidad)}): vidrio sin dato</p>`).join("")}${!vs.length && !sin.length ? `<p class="sub">Sin vidrios.</p>` : ""}`;
 }
@@ -731,7 +731,7 @@ app.addEventListener("submit", e => {
   const p = ped(), mal = t => { document.getElementById("ev").textContent = t; };
   if (!v.nombre) return mal("Falta el nombre (en «Más datos»).");
   if (p.ventanas.some(x => x.id !== v.id && x.nombre === v.nombre)) return mal("Ya hay una ventana llamada " + v.nombre + ". Cambia el nombre en «Más datos».");
-  if (isNaN(v.ancho) || isNaN(v.alto)) return mal("Escribe ancho y alto en mm (sin punto de miles).");
+  if (isNaN(v.ancho) || isNaN(v.alto)) return mal("Escribe alto y ancho en mm (sin punto de miles).");
   if (!Number.isInteger(v.cantidad) || v.cantidad < 1 || v.cantidad > 500) return mal("La cantidad debe ser un número entero entre 1 y 500.");
   const r = calcular(v);
   if (r.error) return mal(r.error);
@@ -746,7 +746,7 @@ app.addEventListener("input", e => {
   if (t.form && t.form.id === "fv" && t.name === "nombre" && !form.id){ document.getElementById("tf").textContent = "Nueva ventana · " + t.value; document.getElementById("bf").textContent = "Añadir " + t.value; }
 });
 app.addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.name === "ancho"){ e.preventDefault(); e.target.form.alto.focus(); }
+  if (e.key === "Enter" && e.target.name === "alto"){ e.preventDefault(); e.target.form.ancho.focus(); }
   if (e.key === "Escape" && form){ form = null; pintar(); }
 });
 app.addEventListener("change", e => {
