@@ -817,7 +817,19 @@ app.addEventListener("click", e => {
 });
 pintar();
 // Como app (GitHub Pages): se guarda en el dispositivo y funciona sin conexión.
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// Al volver a la app se busca versión nueva; si llega, se recarga sola (Android
+// deja la app abierta en segundo plano y si no seguiría mostrando la vieja).
+if ("serviceWorker" in navigator && location.protocol === "https:"){
+  const habia = !!navigator.serviceWorker.controller;
+  let recargado = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!habia || recargado || form) return;
+    recargado = true; location.reload();
+  });
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>
