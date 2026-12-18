@@ -27,7 +27,7 @@ Todo está en `catalogo.json` (en esta carpeta). No inventes fórmulas: usa solo
 - Guardar los pedidos en el navegador (localStorage) para no perderlos.
 
 ## Comprobaciones (deben dar exactamente esto)
-- Corredera 70 RPT 2 hojas (cruce panorámico), obra 2105 × 2500 → marco 2097 / 2492, hoja vertical 2438, clásica 1026,5, vidrio 964,5 × 2318 (ancho cambiado de 964 a 964,5 el 17/12/2026: la nota del jefe dice vidrio ancho = hoja − 62).
+- Corredera 70 RPT 2 hojas (cruce panorámico), obra 2105 × 2500 → marco 2097 / 2492, hoja vertical 2438, clásica 1026,5, perfil de cruce 2438 (2 uds, igual que la hoja vertical, 2 uds), vidrio 964,5 × 2318 (ancho cambiado de 964 a 964,5 el 17/12/2026: la nota del jefe dice vidrio ancho = hoja − 62).
 - Practicable 65 RPT 1 hoja, obra 500 × 1100 → marco 492 / 1092, hoja 441 / 1041, vidrio 332 × 932.
 - Practicable 65 RPT 2 hojas, obra 1230 × 1270 → marco 1222 / 1262, hoja vertical 1211, hoja horizontal 583, inversor 1140, vidrio 474 × 1102.
 

@@ -56,7 +56,7 @@
             {
               "perfil": "RT861",
               "nombre": "Hoja vertical",
-              "uds": 4,
+              "uds": 2,
               "formula": "H-54",
               "cortes": [
                 45,
@@ -67,11 +67,12 @@
               "perfil": "65896",
               "nombre": "Perfil de cruce",
               "uds": 2,
-              "formula": "H-124",
+              "formula": "H-54",
               "cortes": [
                 90,
                 90
-              ]
+              ],
+              "nota": "Igual de alto que la hoja vertical (Marc, 18/12/2026)"
             }
           ],
           "vidrio": {
