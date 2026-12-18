@@ -1044,12 +1044,23 @@
             {
               "perfil": "?",
               "nombre": "Hoja vertical",
-              "uds": 4,
+              "uds": 2,
               "formula": "H-54",
               "cortes": [
                 45,
                 45
               ]
+            },
+            {
+              "perfil": "cruce fría (ref. sin dato)",
+              "nombre": "Perfil de cruce",
+              "uds": 2,
+              "formula": "H-54",
+              "cortes": [
+                90,
+                90
+              ],
+              "nota": "Igual de alto que la hoja vertical, como la panorámica de la Pros 70 RPT (Marc, 18/12/2026)"
             }
           ],
           "vidrio": {
